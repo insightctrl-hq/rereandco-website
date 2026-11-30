@@ -91,15 +91,15 @@
         /* --- HERO --- */
         .hero {
             position: relative; height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 0 80px;
-            background-image: linear-gradient(to bottom, rgba(27,43,36,0.52) 0%, rgba(27,43,36,0.26) 42%, rgba(27,43,36,0.82) 100%), url('hero-breakfast-board.webp');
+            background-image: linear-gradient(to bottom, rgba(27,43,36,0.58) 0%, rgba(27,43,36,0.38) 42%, rgba(27,43,36,0.88) 100%), url('hero-breakfast-board.webp');
             background-size: cover; background-position: center; margin: 20px; border-radius: 20px; overflow: hidden;
         }
         /* Matches the page-hero headings on Menu / Build / Our Story */
-        .hero-title { font-family: var(--font-serif); font-size: clamp(2.4rem, 9vw, 4.5rem); font-style: italic; font-weight: 400; color: #fff; line-height: 1.08; margin-bottom: auto; margin-top: 25vh; }
+        .hero-title { font-family: var(--font-serif); font-size: clamp(2.4rem, 9vw, 4.5rem); font-style: italic; font-weight: 400; color: #fff; line-height: 1.08; margin-bottom: auto; margin-top: 25vh; text-shadow: 0 2px 18px rgba(0,0,0,0.35); }
         .hero-break { display: none; }
 
         .hero-bottom { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; }
-        .hero-bottom p { color: white; max-width: 380px; font-size: 14px; font-weight: 300; line-height: 1.6; opacity: 0.9; text-align: left; }
+        .hero-bottom p { color: white; max-width: 380px; font-size: 14px; font-weight: 300; line-height: 1.6; opacity: 0.95; text-align: left; text-shadow: 0 2px 14px rgba(0,0,0,0.35); }
         .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
 
         .hero-pill-btn {
@@ -234,7 +234,7 @@
         .builder-teaser .btn-gold { max-width: 280px; margin: 0 auto; }
 
         /* --- TESTIMONIAL SECTION --- */
-        .testimonial-wrapper { position: relative; border-radius: 16px; overflow: hidden; background-image: linear-gradient(rgba(27,43,36,0.74), rgba(27,43,36,0.74)), url('BJBT0547.JPG'); background-size: cover; background-position: center; display: flex; align-items: center; padding: 80px 60px; margin-top: 40px; }
+        .testimonial-wrapper { position: relative; border-radius: 16px; overflow: hidden; background: var(--green-deep); border: 1px solid rgba(195,147,62,0.35); display: flex; align-items: center; padding: 80px 60px; margin-top: 40px; }
         .testi-text { flex: 1; color: white; padding-right: 40px; }
         .testi-text h4 { font-family: var(--font-sans); font-size: 11px; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 15px; opacity: 0.8; }
         .testi-text h2 { font-size: clamp(2rem, 7vw, 3.5rem); font-style: italic; margin-bottom: 20px; line-height: 1.1; }
@@ -246,7 +246,7 @@
         .testi-card { background: var(--cream); color: var(--dark); padding: 40px; width: 380px; border-radius: 4px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); position: relative; transition: opacity 0.3s ease; }
         .testi-card-inner { text-align: center; }
         .testi-card-inner .from { font-size: 11px; color: var(--muted); margin-bottom: 5px; }
-        .testi-card-inner .name { font-family: var(--font-serif); font-size: 1.5rem; font-style: italic; text-decoration: underline; text-underline-offset: 4px; margin-bottom: 20px; }
+        .testi-card-inner .name { font-family: var(--font-serif); font-size: 1.4rem; font-style: italic; margin-bottom: 20px; }
         .testi-card-inner .quote { font-size: 14px; line-height: 1.6; margin-bottom: 30px; font-weight: 500;}
         .testi-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
         .stars { color: var(--gold-ink); font-size: 10px; letter-spacing: 2px;}
@@ -342,7 +342,7 @@
            With JS the .ring-live class pins the stage and the scroll drives the motion. */
         .ring-section { padding-top: 70px; }
         .ring-track { position: relative; }
-        .ring-stage { --d: clamp(78px, 15vw, 172px); display: flex; flex-wrap: wrap; justify-content: center; gap: 22px 16px; max-width: 1000px; margin: 0 auto; }
+        .ring-stage { --d: clamp(104px, 20vw, 172px); display: flex; flex-wrap: wrap; justify-content: center; gap: 22px 16px; max-width: 1000px; margin: 0 auto; }
         .ring-plate { position: relative; width: var(--d); height: var(--d); }
         .ring-plate img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 3px solid var(--cream); box-shadow: 0 10px 28px rgba(27,43,36,0.22); display: block; }
         .ring-plate span { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: 8px; white-space: nowrap; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); }
@@ -360,7 +360,6 @@
         .ring-live .ring-caption { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; }
         .ring-live .ring-caption .ring-cap-a, .ring-live .ring-caption .ring-cap-b { transition: opacity 0.3s ease; }
         .ring-live .ring-cap-b { display: none; }
-        @media (max-width: 600px) { .ring-plate span { display: none; } }
         .ring-live.ring-done .ring-cap-a { display: none; }
         .ring-live.ring-done .ring-cap-b { display: block; }
         .ring-live .ring-caption .ring-cap-a p { margin: 0; }
@@ -369,7 +368,15 @@
         .wa-float { position: fixed; right: 20px; bottom: 20px; z-index: 90; display: inline-flex; align-items: center; gap: 10px; background: var(--green-deep); color: var(--cream); text-decoration: none; padding: 13px 20px; border-radius: 50px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; box-shadow: 0 12px 30px rgba(0,0,0,0.28); border: 1px solid var(--gold); transition: transform 0.25s ease, background 0.25s ease; }
         .wa-float:hover { transform: translateY(-3px); background: var(--green); }
         .wa-float .wa-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
-        @media (max-width: 430px) { .wa-float { right: 14px; bottom: 14px; padding: 12px 16px; font-size: 11px; letter-spacing: 1px; } }
+        .wa-float svg { width: 20px; height: 20px; flex-shrink: 0; }
+        .wa-float.wa-away { opacity: 0; pointer-events: none; transform: translateY(12px); }
+        .wa-float { transition: transform 0.25s ease, background 0.25s ease, opacity 0.3s ease; }
+        @media (max-width: 430px) {
+            .wa-float { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); width: 54px; height: 54px; padding: 0; justify-content: center; gap: 0; }
+            .wa-float .wa-text { display: none; }
+            .wa-float svg { width: 24px; height: 24px; }
+            body { padding-bottom: 84px; }
+        }
 
         /* --- HOME: CHRISTMAS + OFFICES --- */
         .teaser-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
@@ -385,8 +392,8 @@
         @media (max-width: 900px) { .offices-block { padding: 44px 24px; } }
 
         /* --- TOAST --- */
-        .toast { position: fixed; bottom: 30px; left: 50%; transform: translate(-50%, 130%); background: var(--green-deep); color: var(--cream); padding: 16px 28px; border-radius: 50px; font-size: 13px; z-index: 1200; box-shadow: 0 14px 34px rgba(0,0,0,0.25); transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2); display: flex; align-items: center; gap: 12px; max-width: calc(100% - 40px); }
-        .toast.show { transform: translate(-50%, 0); }
+        .toast { position: fixed; bottom: 30px; left: 50%; transform: translate(-50%, calc(100% + 60px)); visibility: hidden; background: var(--green-deep); color: var(--cream); padding: 16px 28px; border-radius: 50px; font-size: 13px; z-index: 1200; box-shadow: 0 14px 34px rgba(0,0,0,0.25); transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2), visibility 0s linear 0.45s; display: flex; align-items: center; gap: 12px; max-width: calc(100% - 40px); }
+        .toast.show { transform: translate(-50%, 0); visibility: visible; transition-delay: 0s; }
         .toast .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
 
         /* --- FOOTER --- */
@@ -396,7 +403,7 @@
         .footer-tagline { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 44px; font-size: 11px; text-transform: uppercase; letter-spacing: 3px; color: var(--gold-light); }
         .footer-tagline::before, .footer-tagline::after { content: ''; width: 42px; height: 1px; background: var(--gold); opacity: 0.7; }
         .footer-heart { color: var(--pink); font-size: 13px; }
-        .footer-info { display: flex; justify-content: center; gap: 40px; margin-bottom: 30px; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; flex-wrap: wrap; }
+        .footer-info { display: flex; justify-content: center; gap: 40px; margin-bottom: 30px; font-size: 14px; letter-spacing: 0.3px; flex-wrap: wrap; }
         .footer-info a, .footer-info span { color: rgba(243,233,223,0.88); text-decoration: none; transition: color 0.25s; }
         .footer-info a:hover { color: var(--gold); }
         .footer-bottom { display: flex; justify-content: space-between; font-size: 12px; color: rgba(243,233,223,0.5); border-top: 1px solid var(--border-light); padding-top: 20px; margin-top: 40px; gap: 20px; flex-wrap: wrap; }
@@ -487,7 +494,7 @@
         <section class="hero">
             <h1 class="hero-title">Port Harcourt's Breakfast <br class="hero-break">&amp; Family Table</h1>
             <div class="hero-bottom">
-                <p>Breakfast done properly, bakes fresh from our ovens every morning, and a table where children are welcome. Open Monday to Saturday, 8am to 7pm, at 39 Woji Road, GRA.</p>
+                <p>Breakfast done properly, baked fresh every morning. Monday to Saturday, 8am to 7pm, 39 Woji Road, GRA.</p>
                 <div class="hero-actions">
                     <button class="hero-pill-btn" onclick="showPage('menu')">
                         Explore Our Menu <span>→</span>
@@ -517,12 +524,12 @@
             </div>
             <div class="ring-track" id="ring-track">
                 <div class="ring-stage" id="ring-stage">
-                    <div class="ring-plate"><img loading="lazy" src="kitchen-waffles.jpg" alt="Golden waffles on a dark plate"><span>Waffles</span></div>
-                    <div class="ring-plate"><img loading="lazy" src="kitchen-pancakes.jpg" alt="Two fluffy pancakes on a dark plate"><span>Pancakes</span></div>
-                    <div class="ring-plate"><img loading="lazy" src="kitchen-hash-browns.jpg" alt="Crisp hash browns on a dark plate"><span>Hash browns</span></div>
-                    <div class="ring-plate"><img loading="lazy" src="kitchen-sausages.jpg" alt="Grilled sausages on a white plate"><span>Sausages</span></div>
-                    <div class="ring-plate"><img loading="lazy" src="kitchen-coffee.jpg" alt="A cup of black coffee"><span>Coffee</span></div>
-                    <div class="ring-board" id="ring-board"><img loading="lazy" src="kitchen-board.jpg" alt="The full breakfast board: waffles, pancakes, hash browns, sausages, eggs, beans and syrup"></div>
+                    <div class="ring-plate"><img loading="eager" src="kitchen-waffles.jpg" alt="Golden waffles on a dark plate"><span>Waffles</span></div>
+                    <div class="ring-plate"><img loading="eager" src="kitchen-pancakes.jpg" alt="Two fluffy pancakes on a dark plate"><span>Pancakes</span></div>
+                    <div class="ring-plate"><img loading="eager" src="kitchen-hash-browns.jpg" alt="Crisp hash browns on a dark plate"><span>Hash browns</span></div>
+                    <div class="ring-plate"><img loading="eager" src="kitchen-sausages.jpg" alt="Grilled sausages on a white plate"><span>Sausages</span></div>
+                    <div class="ring-plate"><img loading="eager" src="kitchen-coffee.jpg" alt="A cup of black coffee"><span>Coffee</span></div>
+                    <div class="ring-board" id="ring-board"><img loading="eager" src="kitchen-board.jpg" alt="The full breakfast board: waffles, pancakes, hash browns, sausages, eggs, beans and syrup"></div>
                     <div class="ring-caption">
                         <div class="ring-cap-a"><p>Waffles, pancakes, hash browns, sausages and coffee.</p></div>
                         <div class="ring-cap-b">
@@ -567,9 +574,7 @@
                     </div>
                 </div>
                 <div class="testi-card" id="testi-card">
-                    <div class="paperclip"></div>
                     <div class="testi-card-inner">
-                        <div class="from">From :</div>
                         <div class="name" id="t-name">Wariku Fredrick-Enweliku</div>
                         <div class="quote" id="t-quote">"The best full English breakfast I've had was at Rereandco. Scenic atmosphere, family friendly, delicious food, great staff and absolute value for money."</div>
                         <div class="testi-meta">
@@ -714,7 +719,7 @@
     </div>
 
     <!-- ================= FLOATING WHATSAPP ================= -->
-    <a class="wa-float" id="wa-float" href="#" target="_blank" rel="noopener" aria-label="Chat with Rereandco on WhatsApp"><span class="wa-dot"></span>WhatsApp</a>
+    <a class="wa-float" id="wa-float" href="#" target="_blank" rel="noopener" aria-label="Chat with Rereandco on WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.3 18.7L4 20z"/><path d="M9 9.5c.3 2.4 2.1 4.2 4.5 4.5l1.2-1.2-1.7-1-.8.6c-.9-.4-1.6-1.1-2-2l.6-.8-1-1.7L9 9.5z"/></svg><span class="wa-text">WhatsApp</span></a>
 
     <!-- ================= TOAST ================= -->
     <div class="toast" id="toast"><span class="dot"></span><span id="toast-text"></span></div>
@@ -1284,6 +1289,18 @@
         }
 
         // Hides every element marked class="xmas-only" when the Christmas switch is off
+        // The WhatsApp button steps aside while the hero or the footer is on screen
+        function initWaFloat() {
+            const btn = document.getElementById('wa-float');
+            if (!btn || !('IntersectionObserver' in window)) return;
+            const seen = new Set();
+            const io = new IntersectionObserver(entries => {
+                entries.forEach(e => { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+                btn.classList.toggle('wa-away', seen.size > 0);
+            }, { threshold: 0.35 });
+            document.querySelectorAll('.hero, footer').forEach(el => io.observe(el));
+        }
+
         function applySeasonal() {
             document.querySelectorAll('.xmas-only').forEach(el => { el.hidden = !SHOW_CHRISTMAS; });
         }
@@ -1841,22 +1858,22 @@
                 // 0 to 0.30: ring held fully open. 0.30 to 0.70: plates draw in. 0.60 to 0.90: board appears.
                 const Rx = Math.max(60, sw / 2 - d / 2 - 12);
                 const Ry = Math.max(60, (sh - 150) / 2 - d / 2 - 34);
-                const m = ease(clamp((p - 0.3) / 0.4, 0, 1));
+                const m = ease(clamp((p - 0.4) / 0.3, 0, 1));
                 const k = 1 - 0.92 * m;
-                const spin = p * 0.35;
-                const fade = 1 - clamp((p - 0.55) / 0.25, 0, 1);
+                const spin = p * 0.15;
+                const fade = 1 - clamp((p - 0.62) / 0.2, 0, 1);
                 plates.forEach((el, i) => {
                     const a = -Math.PI / 2 + i * 2 * Math.PI / plates.length + spin;
                     const sc = 1 - 0.4 * m;
                     el.style.transform = 'translate(' + (Rx * k * Math.cos(a)).toFixed(1) + 'px,' + (Ry * k * Math.sin(a) - 70).toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')';
                     el.style.opacity = fade.toFixed(3);
                     const label = el.querySelector('span');
-                    if (label) label.style.opacity = (1 - clamp((p - 0.28) / 0.1, 0, 1)).toFixed(3);
+                    if (label) label.style.opacity = (1 - clamp((p - 0.38) / 0.1, 0, 1)).toFixed(3);
                 });
-                const b = ease(clamp((p - 0.6) / 0.3, 0, 1));
+                const b = ease(clamp((p - 0.68) / 0.27, 0, 1));
                 board.style.opacity = b.toFixed(3);
                 board.style.transform = 'translate(-50%, -50%) scale(' + (0.82 + 0.18 * b).toFixed(3) + ')';
-                section.classList.toggle('ring-done', p > 0.85);
+                section.classList.toggle('ring-done', p > 0.9);
             }
 
             function onScroll() {
@@ -1871,6 +1888,7 @@
            INIT
            ========================================================= */
         applySeasonal();
+        initWaFloat();
         initRing();
         renderFeatured();
         renderMenu();
