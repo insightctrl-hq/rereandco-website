@@ -4,8 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rereandco - Café & Patisserie</title>
-    <meta name="description" content="Rereandco — café & patisserie in Port Harcourt. Breakfast, brunch, pastries and coffee, handcrafted daily.">
+    <meta name="description" content="Port Harcourt's breakfast and family table. Breakfast boards, fresh bakes, coffee and Christmas hampers at 39 Woji Road, GRA. Order on WhatsApp.">
     <meta name="theme-color" content="#425E55">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Rereandco">
+    <meta property="og:title" content="Rereandco Café & Patisserie, Port Harcourt">
+    <meta property="og:description" content="Breakfast boards, fresh bakes, coffee and Christmas hampers. Order on WhatsApp.">
+    <meta property="og:url" content="https://rereandco.netlify.app/">
+    <meta property="og:image" content="https://rereandco.netlify.app/grand-breakfast-board.jpg">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="logo-mark.png">
     <link rel="apple-touch-icon" href="logo-green.jpg">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
@@ -84,15 +91,15 @@
         /* --- HERO --- */
         .hero {
             position: relative; height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 0 80px;
-            background-image: linear-gradient(to bottom, rgba(27,43,36,0.52) 0%, rgba(27,43,36,0.26) 42%, rgba(27,43,36,0.82) 100%), url('hero-breakfast-board.webp');
+            background-image: linear-gradient(to bottom, rgba(27,43,36,0.58) 0%, rgba(27,43,36,0.38) 42%, rgba(27,43,36,0.88) 100%), url('hero-breakfast-board.webp');
             background-size: cover; background-position: center; margin: 20px; border-radius: 20px; overflow: hidden;
         }
         /* Matches the page-hero headings on Menu / Build / Our Story */
-        .hero-title { font-family: var(--font-serif); font-size: clamp(2.4rem, 9vw, 4.5rem); font-style: italic; font-weight: 400; color: #fff; line-height: 1.08; margin-bottom: auto; margin-top: 25vh; }
+        .hero-title { font-family: var(--font-serif); font-size: clamp(2.4rem, 9vw, 4.5rem); font-style: italic; font-weight: 400; color: #fff; line-height: 1.08; margin-bottom: auto; margin-top: 25vh; text-shadow: 0 2px 18px rgba(0,0,0,0.35); }
         .hero-break { display: none; }
 
         .hero-bottom { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; }
-        .hero-bottom p { color: white; max-width: 380px; font-size: 14px; font-weight: 300; line-height: 1.6; opacity: 0.9; text-align: left; }
+        .hero-bottom p { color: white; max-width: 380px; font-size: 14px; font-weight: 300; line-height: 1.6; opacity: 0.95; text-align: left; text-shadow: 0 2px 14px rgba(0,0,0,0.35); }
         .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
 
         .hero-pill-btn {
@@ -129,9 +136,12 @@
         .menu-hero h1 { font-size: clamp(2.4rem, 9vw, 4.5rem); font-style: italic; color: var(--green-deep); }
         .menu-hero p { color: var(--muted); max-width: 520px; margin: 18px auto 0; font-size: 15px; line-height: 1.7; }
 
-        .course-tabs { display: flex; justify-content: center; gap: 0; margin: 45px auto 0; border: 1px solid var(--border); border-radius: 50px; padding: 5px; max-width: 360px; background: rgba(255,255,255,0.5); }
-        .course-tab { flex: 1; padding: 14px 10px; border: none; background: transparent; border-radius: 50px; cursor: pointer; font-size: 12px; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); transition: 0.3s; font-weight: 500; }
-        .course-tab.active { background: var(--green-deep); color: var(--cream); }
+        .opt-row { display: flex; align-items: center; gap: 10px; margin: 12px 0 2px; font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); }
+        .opt-row select { flex: 1; max-width: 240px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; background: rgba(255,255,255,0.7); color: var(--dark); font-family: var(--font-sans); font-size: 13px; text-transform: none; letter-spacing: 0; }
+        .seasonal-line { font-size: 13px; font-style: italic; color: var(--gold-ink); margin-top: 8px; }
+        .item-group { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 4px 50px; border-left: 2px solid var(--gold); padding-left: 18px; }
+        @media (max-width: 900px) { .item-group { grid-template-columns: 1fr; } }
+        [hidden] { display: none !important; }
 
         .section-nav { position: sticky; top: 78px; z-index: 50; background: rgba(243,233,223,0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); margin-bottom: 20px; }
         .section-nav-inner { display: flex; gap: 8px; overflow-x: auto; padding: 14px 40px; max-width: 1400px; margin: 0 auto; scrollbar-width: none; }
@@ -224,7 +234,7 @@
         .builder-teaser .btn-gold { max-width: 280px; margin: 0 auto; }
 
         /* --- TESTIMONIAL SECTION --- */
-        .testimonial-wrapper { position: relative; border-radius: 16px; overflow: hidden; background-image: linear-gradient(rgba(27,43,36,0.74), rgba(27,43,36,0.74)), url('BJBT0547.JPG'); background-size: cover; background-position: center; display: flex; align-items: center; padding: 80px 60px; margin-top: 40px; }
+        .testimonial-wrapper { position: relative; border-radius: 16px; overflow: hidden; background: var(--green-deep); border: 1px solid rgba(195,147,62,0.35); display: flex; align-items: center; padding: 80px 60px; margin-top: 40px; }
         .testi-text { flex: 1; color: white; padding-right: 40px; }
         .testi-text h4 { font-family: var(--font-sans); font-size: 11px; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 15px; opacity: 0.8; }
         .testi-text h2 { font-size: clamp(2rem, 7vw, 3.5rem); font-style: italic; margin-bottom: 20px; line-height: 1.1; }
@@ -236,7 +246,7 @@
         .testi-card { background: var(--cream); color: var(--dark); padding: 40px; width: 380px; border-radius: 4px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); position: relative; transition: opacity 0.3s ease; }
         .testi-card-inner { text-align: center; }
         .testi-card-inner .from { font-size: 11px; color: var(--muted); margin-bottom: 5px; }
-        .testi-card-inner .name { font-family: var(--font-serif); font-size: 1.5rem; font-style: italic; text-decoration: underline; text-underline-offset: 4px; margin-bottom: 20px; }
+        .testi-card-inner .name { font-family: var(--font-serif); font-size: 1.4rem; font-style: italic; margin-bottom: 20px; }
         .testi-card-inner .quote { font-size: 14px; line-height: 1.6; margin-bottom: 30px; font-weight: 500;}
         .testi-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
         .stars { color: var(--gold-ink); font-size: 10px; letter-spacing: 2px;}
@@ -258,10 +268,10 @@
         .story-content { max-width: 700px; margin: 0 auto; font-size: 1.1rem; line-height: 1.8; color: var(--muted); text-align: center; padding-bottom: 80px;}
         .story-content p { margin-bottom: 22px; }
         .circle-layout { display: flex; justify-content: center; align-items: center; margin: 60px 0; }
-        .circle { width: 300px; height: 300px; border-radius: 50%; object-fit: cover; border: 4px solid var(--cream); box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
-        .circle-1 { z-index: 1; margin-right: -50px; }
-        .circle-2 { z-index: 2; width: 350px; height: 350px; }
-        .circle-3 { z-index: 1; margin-left: -50px; }
+        .circle { width: 240px; height: 240px; border-radius: 50%; object-fit: cover; border: 6px solid #fff; box-shadow: 0 14px 34px rgba(27,43,36,0.18); }
+        .circle-1 { z-index: 1; margin-right: -70px; transform: translateY(30px); }
+        .circle-2 { z-index: 2; width: 340px; height: 340px; }
+        .circle-3 { z-index: 1; margin-left: -70px; transform: translateY(30px); }
 
         /* --- CART SLIDE-OUT (premium dark) --- */
         .cart-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); z-index: 999; display: none; opacity: 0; transition: 0.3s; }
@@ -327,9 +337,63 @@
         .pay-success h3 { font-size: 1.6rem; font-style: italic; margin-bottom: 14px; }
         .pay-success p { font-size: 13.5px; color: rgba(243,233,223,0.7); line-height: 1.8; max-width: 380px; margin: 0 auto; }
 
+        /* --- HOME: PLATES IN A RING, THEN THE FULL BOARD ---
+           Default (no JS, reduced motion): a row of plates, then the board.
+           With JS the .ring-live class pins the stage and the scroll drives the motion. */
+        .ring-section { padding-top: 70px; }
+        .ring-track { position: relative; }
+        .ring-stage { --d: clamp(104px, 20vw, 172px); display: flex; flex-wrap: wrap; justify-content: center; gap: 22px 16px; max-width: 1000px; margin: 0 auto; }
+        .ring-plate { position: relative; width: var(--d); height: var(--d); }
+        .ring-plate img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 3px solid var(--cream); box-shadow: 0 10px 28px rgba(27,43,36,0.22); display: block; }
+        .ring-plate span { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: 8px; white-space: nowrap; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); }
+        .ring-board { position: relative; width: min(100%, 420px); aspect-ratio: 3 / 4; margin: 40px auto 0; border-radius: 18px; overflow: hidden; box-shadow: 0 18px 44px rgba(27,43,36,0.28); background: var(--cream-soft); flex-basis: 100%; }
+        .ring-board img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .ring-caption { flex-basis: 100%; text-align: center; margin-top: 20px; }
+        .ring-caption h3 { font-size: 1.5rem; font-style: italic; color: var(--green-deep); margin-bottom: 6px; }
+        .ring-caption p { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+        .ring-caption .btn-dark { display: inline-block; padding: 14px 28px; background: var(--green-deep); color: var(--cream); border-radius: 50px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; border: none; cursor: pointer; font-family: var(--font-sans); }
+        .ring-caption .btn-dark:hover { background: var(--green); }
+        .ring-live .ring-track { height: 320vh; }
+        .ring-live .ring-stage { display: block; position: sticky; top: 76px; height: calc(100vh - 96px); max-height: 700px; }
+        .ring-live .ring-plate { position: absolute; left: 50%; top: 50%; margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); will-change: transform, opacity; }
+        .ring-live .ring-board { position: absolute; left: 50%; top: calc(50% - 70px); margin: 0; height: min(calc(100% - 150px), 520px); width: auto; transform: translate(-50%, -50%); opacity: 0; will-change: transform, opacity; }
+        .ring-live .ring-caption { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; }
+        .ring-live .ring-caption .ring-cap-a, .ring-live .ring-caption .ring-cap-b { transition: opacity 0.3s ease; }
+        .ring-live .ring-cap-b { display: none; }
+        .ring-live.ring-done .ring-cap-a { display: none; }
+        .ring-live.ring-done .ring-cap-b { display: block; }
+        .ring-live .ring-caption .ring-cap-a p { margin: 0; }
+
+        /* --- FLOATING WHATSAPP BUTTON --- */
+        .wa-float { position: fixed; right: 20px; bottom: 20px; z-index: 90; display: inline-flex; align-items: center; gap: 10px; background: var(--green-deep); color: var(--cream); text-decoration: none; padding: 13px 20px; border-radius: 50px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; box-shadow: 0 12px 30px rgba(0,0,0,0.28); border: 1px solid var(--gold); transition: transform 0.25s ease, background 0.25s ease; }
+        .wa-float:hover { transform: translateY(-3px); background: var(--green); }
+        .wa-float .wa-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+        .wa-float svg { width: 20px; height: 20px; flex-shrink: 0; }
+        .wa-float.wa-away { opacity: 0; pointer-events: none; transform: translateY(12px); }
+        .wa-float { transition: transform 0.25s ease, background 0.25s ease, opacity 0.3s ease; }
+        @media (max-width: 430px) {
+            .wa-float { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); width: 54px; height: 54px; padding: 0; justify-content: center; gap: 0; }
+            .wa-float .wa-text { display: none; }
+            .wa-float svg { width: 24px; height: 24px; }
+            body { padding-bottom: 84px; }
+        }
+
+        /* --- HOME: CHRISTMAS + OFFICES --- */
+        .teaser-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+        .teaser-actions .btn-gold { width: auto; min-width: 230px; margin: 0; text-decoration: none; display: inline-block; text-align: center; }
+        .btn-outline { padding: 16px 28px; background: transparent; color: var(--cream); border: 1px solid rgba(243,233,223,0.5); border-radius: 50px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; cursor: pointer; text-decoration: none; font-family: var(--font-sans); transition: 0.3s; min-width: 230px; text-align: center; }
+        .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+        .offices-block { border: 1px solid var(--border); border-radius: 20px; padding: 60px 40px; text-align: center; margin-top: 30px; background: rgba(255,255,255,0.5); }
+        .offices-block h2 { font-size: clamp(1.7rem, 5vw, 2.6rem); font-style: italic; color: var(--green-deep); margin-bottom: 16px; }
+        .offices-block p { max-width: 560px; margin: 0 auto 28px; font-size: 15px; line-height: 1.75; color: var(--muted); }
+        .offices-block .btn-dark { display: inline-block; padding: 16px 30px; background: var(--green-deep); color: var(--cream); border-radius: 50px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; text-decoration: none; transition: 0.3s; }
+        .offices-block .btn-dark:hover { background: var(--green); }
+        .course-note { margin-top: 40px; padding: 22px 26px; background: rgba(195,147,62,0.12); border-left: 2px solid var(--gold); border-radius: 4px; font-size: 14px; color: var(--dark); line-height: 1.7; }
+        @media (max-width: 900px) { .offices-block { padding: 44px 24px; } }
+
         /* --- TOAST --- */
-        .toast { position: fixed; bottom: 30px; left: 50%; transform: translate(-50%, 130%); background: var(--green-deep); color: var(--cream); padding: 16px 28px; border-radius: 50px; font-size: 13px; z-index: 1200; box-shadow: 0 14px 34px rgba(0,0,0,0.25); transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2); display: flex; align-items: center; gap: 12px; max-width: calc(100% - 40px); }
-        .toast.show { transform: translate(-50%, 0); }
+        .toast { position: fixed; bottom: 30px; left: 50%; transform: translate(-50%, calc(100% + 60px)); visibility: hidden; background: var(--green-deep); color: var(--cream); padding: 16px 28px; border-radius: 50px; font-size: 13px; z-index: 1200; box-shadow: 0 14px 34px rgba(0,0,0,0.25); transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2), visibility 0s linear 0.45s; display: flex; align-items: center; gap: 12px; max-width: calc(100% - 40px); }
+        .toast.show { transform: translate(-50%, 0); visibility: visible; transition-delay: 0s; }
         .toast .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
 
         /* --- FOOTER --- */
@@ -339,7 +403,7 @@
         .footer-tagline { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 44px; font-size: 11px; text-transform: uppercase; letter-spacing: 3px; color: var(--gold-light); }
         .footer-tagline::before, .footer-tagline::after { content: ''; width: 42px; height: 1px; background: var(--gold); opacity: 0.7; }
         .footer-heart { color: var(--pink); font-size: 13px; }
-        .footer-info { display: flex; justify-content: center; gap: 40px; margin-bottom: 30px; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; flex-wrap: wrap; }
+        .footer-info { display: flex; justify-content: center; gap: 40px; margin-bottom: 30px; font-size: 14px; letter-spacing: 0.3px; flex-wrap: wrap; }
         .footer-info a, .footer-info span { color: rgba(243,233,223,0.88); text-decoration: none; transition: color 0.25s; }
         .footer-info a:hover { color: var(--gold); }
         .footer-bottom { display: flex; justify-content: space-between; font-size: 12px; color: rgba(243,233,223,0.5); border-top: 1px solid var(--border-light); padding-top: 20px; margin-top: 40px; gap: 20px; flex-wrap: wrap; }
@@ -361,9 +425,11 @@
             .hero-title { margin-top: 15vh; }
             .hero-break { display: block; }
             .hero-bottom { flex-direction: column; align-items: flex-start; gap: 30px; margin-bottom: 30px; }
-            .circle-layout { flex-direction: column; }
-            .circle-1, .circle-3 { display: none; }
-            .circle-2 { width: min(300px, 70vw); height: min(300px, 70vw); }
+            .circle-layout { flex-direction: row; margin: 40px 0; }
+            .circle { width: 110px; height: 110px; border-width: 4px; }
+            .circle-1 { margin-right: -25px; transform: translateY(18px); }
+            .circle-2 { width: 170px; height: 170px; }
+            .circle-3 { margin-left: -25px; transform: translateY(18px); }
             .nav-links { display: none; }
             .nav-toggle { display: flex; }
             .cart-panel { width: 100%; right: -100%; }
@@ -390,7 +456,6 @@
             .logo-text { font-size: 13px; letter-spacing: 0.5px; }
             .cart-icon-btn { padding: 8px 13px; font-size: 10px; letter-spacing: 0.5px; }
             .nav-toggle { width: 36px; height: 36px; }
-            .course-tab { letter-spacing: 1px; font-size: 11px; }
         }
     </style>
 </head>
@@ -405,7 +470,7 @@
         <nav class="nav-links" id="nav-links">
             <button class="nav-btn" data-page="home" onclick="showPage('home')">Home</button>
             <button class="nav-btn" data-page="menu" onclick="showPage('menu')">Menu</button>
-            <button class="nav-btn" data-page="create" onclick="showPage('create')">Build Your Meal</button>
+            <button class="nav-btn xmas-only" onclick="goChristmas()">Christmas</button>
             <button class="nav-btn" data-page="story" onclick="showPage('story')">Our Story</button>
         </nav>
         <div style="display:flex; align-items:center; gap: 14px;">
@@ -420,21 +485,21 @@
     <nav class="mobile-nav" id="mobile-nav">
         <button class="nav-btn" data-page="home" onclick="showPage('home'); toggleMobileNav();">Home</button>
         <button class="nav-btn" data-page="menu" onclick="showPage('menu'); toggleMobileNav();">Menu</button>
-        <button class="nav-btn" data-page="create" onclick="showPage('create'); toggleMobileNav();">Build Your Meal</button>
+        <button class="nav-btn xmas-only" onclick="goChristmas(); toggleMobileNav();">Christmas</button>
         <button class="nav-btn" data-page="story" onclick="showPage('story'); toggleMobileNav();">Our Story</button>
     </nav>
 
     <!-- ================= HOME PAGE ================= -->
     <div id="page-home" class="page active">
         <section class="hero">
-            <h1 class="hero-title">Baked <br class="hero-break">with Love</h1>
+            <h1 class="hero-title">Port Harcourt's Breakfast <br class="hero-break">&amp; Family Table</h1>
             <div class="hero-bottom">
-                <p>Freshly baked treats with a golden, flaky texture and rich buttery flavor crafted with care to make every moment feel special.</p>
+                <p>Breakfast done properly, baked fresh every morning. Monday to Saturday, 8am to 7pm, 39 Woji Road, GRA.</p>
                 <div class="hero-actions">
                     <button class="hero-pill-btn" onclick="showPage('menu')">
                         Explore Our Menu <span>→</span>
                     </button>
-                    <button class="hero-pill-btn ghost" onclick="showPage('create')">Build Your Own</button>
+                    <button class="hero-pill-btn ghost xmas-only" onclick="goChristmas()">Christmas Orders</button>
                 </div>
             </div>
         </section>
@@ -451,13 +516,48 @@
             </div>
         </section>
 
-        <!-- Builder Teaser -->
-        <section class="container" style="padding-top: 60px;">
+        <!-- Plates in a ring, then the full board -->
+        <section class="container ring-section" id="ring-section">
+            <span class="section-label">From The Kitchen</span>
+            <div class="grid-header" style="margin-bottom: 28px;">
+                <h2>Five Plates, One Board</h2>
+            </div>
+            <div class="ring-track" id="ring-track">
+                <div class="ring-stage" id="ring-stage">
+                    <div class="ring-plate"><img loading="eager" src="kitchen-waffles.jpg" alt="Golden waffles on a dark plate"><span>Waffles</span></div>
+                    <div class="ring-plate"><img loading="eager" src="kitchen-pancakes.jpg" alt="Two fluffy pancakes on a dark plate"><span>Pancakes</span></div>
+                    <div class="ring-plate"><img loading="eager" src="kitchen-hash-browns.jpg" alt="Crisp hash browns on a dark plate"><span>Hash browns</span></div>
+                    <div class="ring-plate"><img loading="eager" src="kitchen-sausages.jpg" alt="Grilled sausages on a white plate"><span>Sausages</span></div>
+                    <div class="ring-plate"><img loading="eager" src="kitchen-coffee.jpg" alt="A cup of black coffee"><span>Coffee</span></div>
+                    <div class="ring-board" id="ring-board"><img loading="eager" src="kitchen-board.jpg" alt="The full breakfast board: waffles, pancakes, hash browns, sausages, eggs, beans and syrup"></div>
+                    <div class="ring-caption">
+                        <div class="ring-cap-a"><p>Waffles, pancakes, hash browns, sausages and coffee.</p></div>
+                        <div class="ring-cap-b">
+                            <h3>All of it, on the Grand Breakfast Board</h3>
+                            <p>A sharing board with a free drink for each of you.</p>
+                            <button class="btn-dark" onclick="showPage('menu'); setTimeout(() => jumpToSection('breakfast'), 80);">See it on the menu</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Christmas + Offices -->
+        <section class="container xmas-only" style="padding-top: 60px;">
             <div class="builder-teaser reveal">
-                <span class="section-label" style="color: var(--gold);">Make It Yours</span>
-                <h2>Build Your Own Plate</h2>
-                <p>Start with a base, stack it with the things you love, and we'll make it exactly the way you want it. Breakfast plates, brunch boxes and sharing platters — built by you.</p>
-                <button class="btn-gold" onclick="showPage('create')">Start Building</button>
+                <span class="section-label" style="color: var(--gold);">Orders Now Open</span>
+                <h2>The Rereandco Christmas</h2>
+                <p>Hampers, gift boxes and fruit cake, baked and packed in our kitchen. Order on WhatsApp, confirm with a deposit, and collect or receive it between 19 and 24 December.</p>
+                <div class="teaser-actions">
+                    <button class="btn-gold" onclick="goChristmas()">See Christmas Orders</button>
+                    <a class="btn-outline" id="wa-christmas" href="#" target="_blank" rel="noopener">Order On WhatsApp</a>
+                </div>
+            </div>
+            <div class="offices-block reveal">
+                <span class="section-label">Offices, Schools &amp; Churches</span>
+                <h2>Gifting for your team this Christmas?</h2>
+                <p>Hampers are made to order. Tell us your budget, how many you need and when, and we will build them. Group orders close on Friday 11 December.</p>
+                <a class="btn-dark" id="wa-offices" href="#" target="_blank" rel="noopener">Request The Price Sheet</a>
             </div>
         </section>
 
@@ -465,23 +565,21 @@
         <section class="container" style="padding-top: 40px;">
             <div class="testimonial-wrapper reveal">
                 <div class="testi-text">
-                    <h4>Testimonials</h4>
-                    <h2>A Shared Passion For Flavor</h2>
-                    <p>Hear the stories of those who have shared in our passion for authentic baking and unforgettable weekend brunches in Port Harcourt.</p>
+                    <h4>From Our Google Reviews</h4>
+                    <h2>What Our Guests Say</h2>
+                    <p>Words from guests who have eaten with us at 39 Woji Road, taken from their reviews on Google.</p>
                     <div class="testi-controls">
                         <button onclick="prevTestimonial()" aria-label="Previous testimonial">←</button>
                         <button onclick="nextTestimonial()" aria-label="Next testimonial">→</button>
                     </div>
                 </div>
                 <div class="testi-card" id="testi-card">
-                    <div class="paperclip"></div>
                     <div class="testi-card-inner">
-                        <div class="from">From :</div>
-                        <div class="name" id="t-name">Chidinma O.</div>
-                        <div class="quote" id="t-quote">"Pure perfection in every bite. You can really taste the handcrafted quality and the passion behind their baking."</div>
+                        <div class="name" id="t-name">Wariku Fredrick-Enweliku</div>
+                        <div class="quote" id="t-quote">"The best full English breakfast I've had was at Rereandco. Scenic atmosphere, family friendly, delicious food, great staff and absolute value for money."</div>
                         <div class="testi-meta">
-                            <span class="stars" id="t-stars">★★★★★ <span class="rating-num" id="t-rating">5.0</span></span>
-                            <span id="t-date">06/09/2026</span>
+                            <span>Google review</span>
+                            <span id="t-date">A year ago</span>
                         </div>
                     </div>
                 </div>
@@ -497,19 +595,23 @@
 
             <div class="faq-item">
                 <button class="faq-question" onclick="toggleFAQ(this)">Do you offer delivery in Port Harcourt? <span class="faq-icon">+</span></button>
-                <div class="faq-answer">Yes, we deliver across the city. Simply add items to your order and send it to us on WhatsApp — let us know your delivery location and our dispatch team will handle the rest.</div>
+                <div class="faq-answer">Yes. Add items to your order and send it to us on WhatsApp with your delivery address. The delivery fee depends on your area, and we confirm it with you before you pay.</div>
             </div>
             <div class="faq-item">
                 <button class="faq-question" onclick="toggleFAQ(this)">How do I pay for my order? <span class="faq-icon">+</span></button>
-                <div class="faq-answer">We accept bank transfer to First Bank, Access Bank or UBA. Send us your order on WhatsApp, and once our team has confirmed availability we'll reply with our account details so you can pay.</div>
+                <div class="faq-answer">We accept bank transfer to First Bank, Access Bank or UBA. Send us your order on WhatsApp, and once our team has confirmed availability we'll reply with our account details so you can pay. Cakes, hampers and other Christmas orders are confirmed with a deposit.</div>
             </div>
             <div class="faq-item">
                 <button class="faq-question" onclick="toggleFAQ(this)">Are your pastries baked fresh? <span class="faq-icon">+</span></button>
                 <div class="faq-answer">Absolutely. Our kitchen operates daily to ensure every croissant, loaf, and pastry is perfectly fresh for your morning coffee.</div>
             </div>
             <div class="faq-item">
-                <button class="faq-question" onclick="toggleFAQ(this)">Do you require reservations for weekend brunch? <span class="faq-icon">+</span></button>
-                <div class="faq-answer">While walk-ins are always welcome, our weekend brunch is a highly curated experience. We highly recommend sending us a quick WhatsApp message to secure your table in advance.</div>
+                <button class="faq-question" onclick="toggleFAQ(this)">When are you open? <span class="faq-icon">+</span></button>
+                <div class="faq-answer">Monday to Saturday, 8am to 7pm, at 39 Woji Road, GRA Phase II. Walk-ins are welcome. For a group, or for the Naija Saturday Special, send us a WhatsApp message so we can hold a table.</div>
+            </div>
+            <div class="faq-item xmas-only">
+                <button class="faq-question" onclick="toggleFAQ(this)">How do Christmas orders work? <span class="faq-icon">+</span></button>
+                <div class="faq-answer">Choose from the Christmas section of our menu and send your order on WhatsApp. A deposit confirms it. Pickup and delivery run from 19 to 24 December. Orders of 10 or more for offices, schools and churches close on Friday 11 December.</div>
             </div>
             <div class="faq-item">
                 <button class="faq-question" onclick="toggleFAQ(this)">Can I pick up my order in person? <span class="faq-icon">+</span></button>
@@ -523,11 +625,7 @@
         <div class="container menu-hero">
             <span class="section-label">The Rereandco Menu</span>
             <h1>Morning &amp; Midday</h1>
-            <p>Handcrafted breakfast and brunch, served daily in the heart of Port Harcourt.</p>
-            <div class="course-tabs">
-                <button class="course-tab active" data-course="breakfast" onclick="showCourse('breakfast')">Breakfast</button>
-                <button class="course-tab" data-course="brunch" onclick="showCourse('brunch')">Brunch</button>
-            </div>
+            <p>Breakfast plates, fresh bakes and coffee, served Monday to Saturday from 8am to 7pm.</p>
         </div>
 
         <div class="section-nav">
@@ -573,14 +671,14 @@
             </div>
 
             <div class="circle-layout">
-                <img loading="lazy" src="BJBT0547.JPG" alt="Food Texture" class="circle circle-1">
-                <img loading="lazy" src="EFQC7796.JPG" alt="Kitchen Prep" class="circle circle-2">
-                <img loading="lazy" src="OEDD2663.JPG" alt="Golden Crust" class="circle circle-3">
+                <img loading="lazy" src="naija-saturday-special.jpg" alt="Akara, plantain, boiled eggs, pap and pepper sauce" class="circle circle-1" style="object-position: 50% 48%;">
+                <img loading="lazy" src="story-paris-board.jpg" alt="A breakfast board in front of the Paris wall at Rereandco" class="circle circle-2">
+                <img loading="lazy" src="grand-breakfast-board.jpg" alt="The Grand Breakfast Board on a wooden table" class="circle circle-3" style="object-position: 45% 50%;">
             </div>
 
             <div class="story-content">
                 <p>Born in the heart of Port Harcourt, Rereandco is a space where good food and great vibes naturally connect. What started as a passion for authentic baking has grown into a premier destination for memorable mornings and grand weekend brunches.</p>
-                <p>Founded by Mrs. Seun Ekorie, Rereandco merges the precision of professional branding with the profound warmth of true hospitality. We understand that a meal is more than just sustenance; it is a visual and sensory experience.</p>
+                <p>Founded by Mrs. Seun Onwumere, Rereandco merges the precision of professional branding with the profound warmth of true hospitality. We understand that a meal is more than just sustenance; it is a visual and sensory experience.</p>
                 <p>Using only the finest natural ingredients and time-honored techniques, we handcraft every plate and pastry daily. Whether you are grabbing a quick morning coffee or settling in for a luxurious weekend brunch, our mission remains the same: to ensure every bite is a moment of pure joy.</p>
             </div>
         </div>
@@ -620,6 +718,9 @@
         </div>
     </div>
 
+    <!-- ================= FLOATING WHATSAPP ================= -->
+    <a class="wa-float" id="wa-float" href="#" target="_blank" rel="noopener" aria-label="Chat with Rereandco on WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.3 18.7L4 20z"/><path d="M9 9.5c.3 2.4 2.1 4.2 4.5 4.5l1.2-1.2-1.7-1-.8.6c-.9-.4-1.6-1.1-2-2l.6-.8-1-1.7L9 9.5z"/></svg><span class="wa-text">WhatsApp</span></a>
+
     <!-- ================= TOAST ================= -->
     <div class="toast" id="toast"><span class="dot"></span><span id="toast-text"></span></div>
 
@@ -629,8 +730,10 @@
         <div class="footer-logo">Rereandco</div>
         <div class="footer-tagline">Café &amp; Patisserie <span class="footer-heart">&#9829;</span> Baked With Love</div>
         <div class="footer-info">
-            <span>39 Woji Road GRA II, PH</span>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Rereandco+39+Woji+Road+GRA+Port+Harcourt" target="_blank" rel="noopener">39 Woji Road GRA II, PH · Directions</a>
+            <span>Mon to Sat · 8am to 7pm</span>
             <a href="tel:+2349166729573">0916 672 9573</a>
+            <a id="wa-footer" href="#" target="_blank" rel="noopener">WhatsApp Us</a>
             <a href="https://www.instagram.com/cafe_rereandco/" target="_blank" rel="noopener">Instagram: @cafe_rereandco</a>
         </div>
         <div class="footer-bottom">
@@ -641,151 +744,301 @@
 
     <script>
         /* =========================================================
-           MENU DATA  —  edit prices/items here, the site rebuilds itself
-           price: null  =>  shown as "Price on request", not orderable
+           MENU DATA: generated from menu.json (version 2026-11-27).
+           To update the menu, replace MENU_DATA with the new file's content,
+           leaving out its internal fields (see the brief). Do not change
+           the layout code below.
            ========================================================= */
-        const MENU = {
-            breakfast: {
-                label: 'Breakfast',
-                sections: [
-                    {
-                        id: 'signatures', name: 'The Rereandco Signatures', note: 'Our most-loved plates',
-                        featured: true,
-                        items: [
-                            { name: 'Rereandco Breakfast Board', desc: 'A beautiful sharing board filled with pancakes, waffles, eggs, bacon, sausages, croissant, fresh fruits & more. Perfect for two.', price: 22000, img: 'DCCT4399.JPG' },
-                            { name: 'Rereandco Grand Breakfast', desc: 'The full experience! Eggs, bacon, sausages, mushrooms, baked beans, hash browns, grilled tomatoes, sourdough & fluffy pancakes.', price: 18000, img: 'BRBR7868.jpeg' }
-                        ]
-                    },
-                    {
-                        id: 'pancakes', name: 'Pancakes, Waffles & French Toast', note: 'Sweet mornings',
-                        items: [
-                            { name: 'Classic Pancake Stack', desc: 'Four savory pancakes, butter & maple syrup.', price: 5000 },
-                            { name: 'Berry Bliss Pancakes', desc: 'Pancakes, whipped cream, fresh fruit & berry sauce.', price: 8500 },
-                            { name: 'Nutella Crunch Pancakes', desc: 'Pancakes, Nutella, banana, toasted nuts & whipped cream.', price: 9000 },
-                            { name: 'Chicken & Waffle', desc: 'Crispy fried chicken, Belgian waffle, maple syrup & spicy honey.', price: 12000, img: 'HHCW5456.jpg' },
-                            { name: 'Loaded Waffle', desc: 'Belgian waffle, vanilla ice cream, fruits, whipped cream & chocolate sauce.', price: 9000 },
-                            { name: 'French Toast Royale', desc: 'Brioche french toast, caramelised bananas, whipped cream, berries & syrup.', price: 8500, img: 'brioche-french-toast-10.jpg' }
-                        ]
-                    },
-                    {
-                        id: 'african', name: 'The African Breakfast Table', note: 'Home flavours',
-                        items: [
-                            { name: 'Rereandco Nigerian Breakfast', desc: 'Akara, pap, boiled eggs, plantain & mini puff-puff.', price: 10000, tag: 'Saturdays Only' },
-                            { name: 'Yam, Plantain & Egg/Fish Sauce', desc: 'Crispy fried or boiled yam and sweet ripe plantain, with rich peppered egg sauce.', price: 9000 }
-                        ]
-                    },
-                    {
-                        id: 'light', name: 'Light & Beautiful', note: 'Fresh & easy',
-                        items: [
-                            { name: 'Granola & Yoghurt Parfait', desc: 'Greek-style yoghurt, Rereandco granola, fresh fruits & honey.', price: 7000, img: 'JDOT1112.JPG' }
-                        ]
-                    },
-                    {
-                        id: 'bakery', name: 'The Bakery Breakfast', note: 'From our ovens',
-                        items: [
-                            { name: 'Butter Croissant', desc: 'Freshly baked, golden, flaky, and rich with premium French butter.', price: 3000, img: 'croissant-images.jpg' },
-                            { name: 'Croissant & Coffee Combo', desc: 'Butter Croissant + Americano or Tea.', price: 5500 },
-                            { name: 'Cinnamon Roll', desc: 'Soft, swirled and glazed.', price: 3500 },
-                            { name: 'Banana Bread', desc: 'House-baked banana loaf, served warm.', price: 4000 },
-                            { name: 'Breakfast Pastry Box', desc: 'Croissant + Cinnamon Roll + Banana Loaf.', price: 10000, img: 'NIZE4705.JPG' }
-                        ]
-                    }
-                ],
-                drinks: {
-                    id: 'bfast-drinks', name: 'Breakfast Drinks',
-                    // price: null shows "Ask staff" and hides the Add button — swap in the real price to make an item orderable
-                    groups: [
-                        { name: 'Coffee', items: [
-                            { name: 'Espresso', price: null }, { name: 'Americano', price: null }, { name: 'Cappuccino', price: null },
-                            { name: 'Latte', price: null }, { name: 'Mocha', price: null }, { name: 'Caramel Latte', price: null }, { name: 'Vanilla Latte', price: null }
-                        ]},
-                        { name: 'Tea', items: [
-                            { name: 'English Breakfast Tea', price: null }, { name: 'Green Tea', price: null },
-                            { name: 'Ginger & Lemon Tea', price: null }, { name: 'Chai Latte', price: null }
-                        ]},
-                        { name: 'Signature Drinks', items: [
-                            { name: 'Rereandco Iced Latte', price: null }, { name: 'Strawberry Cream Latte', price: null }, { name: 'Caramel Cloud Coffee', price: null }
-                        ]},
-                        { name: 'Fresh Juices', items: [
-                            { name: 'Fresh Orange Juice', price: null }, { name: 'Pineapple Ginger Juice', price: null }, { name: 'Mango Passion Juice', price: null }
-                        ]},
-                        { name: 'Smoothies', items: [
-                            { name: 'Mango Passion Smoothie', price: null }, { name: 'Strawberry Banana Smoothie', price: null }, { name: 'Tropical Smoothie', price: null }
-                        ]},
-                        { name: 'Milkshakes', items: [
-                            { name: 'Vanilla', price: null }, { name: 'Chocolate', price: null }, { name: 'Strawberry', price: null }, { name: 'Cookies & Cream', price: null }
-                        ]},
-                        { name: 'Hot Beverages', items: [
-                            { name: 'Hot Chocolate', price: null }
-                        ]}
-                    ]
+        const MENU_DATA = {
+            "version": "2026-11-27",
+            "categories": [
+                {
+                    "id": "bakes",
+                    "heading": "Bakes"
+                },
+                {
+                    "id": "cakes",
+                    "heading": "Cakes"
+                },
+                {
+                    "id": "breakfast",
+                    "heading": "Everybody Go Chop Breakfast"
+                },
+                {
+                    "id": "boxes_and_platters",
+                    "heading": "Boxes and Platters"
+                },
+                {
+                    "id": "drinks",
+                    "heading": "Drinks"
+                },
+                {
+                    "id": "christmas",
+                    "heading": "Christmas"
                 }
-            },
-            brunch: {
-                label: 'Brunch',
-                sections: [
-                    {
-                        id: 'burgers', name: 'Burgers', note: 'Stacked & seasoned',
-                        featured: true,
-                        items: [
-                            { name: 'Classic Beef Burger + Chips', desc: 'Seasoned beef patty, cheese, lettuce, tomatoes, caramelised onions & house sauce.', price: 9000 },
-                            { name: 'Breakfast Burger', desc: 'Beef/chicken patty, fried egg, cheese, crispy bacon, lettuce & house sauce.', price: 12000 },
-                            { name: 'Rereandco Signature Burger + Chips', desc: 'Double beef patties, double cheese, caramelised onions, crispy bacon & signature sauce.', price: 15000 }
-                        ]
-                    },
-                    {
-                        id: 'sandwiches', name: 'Sandwiches', note: 'Between good bread',
-                        items: [
-                            { name: 'Ham & Cheese Sandwich', desc: 'Classic and delicious.', price: 4500 },
-                            { name: 'Chicken Club Sandwich', desc: 'Grilled chicken, bacon, egg, lettuce, tomatoes & cheese served with chips.', price: 7500, img: 'HFEI0664.JPG' },
-                            { name: 'Tuna Melt', desc: 'Creamy tuna, cheese & toasted bread.', price: 5500 }
-                        ]
-                    },
-                    {
-                        id: 'salads', name: 'Salads', note: 'Crisp & bright',
-                        items: [
-                            { name: 'Rereandco Garden Salad', desc: 'Fresh lettuce, cucumber, tomatoes, carrots, sweet corn & house dressing.', price: 6500 },
-                            { name: 'Grilled Fish Salad', desc: 'Fresh greens, grilled fish & house dressing.', price: 15000, img: 'MSNJ0235.JPG' },
-                            { name: 'Shrimp Salad', desc: 'Juicy prawns, fresh vegetables & dressing.', price: 18000 }
-                        ]
-                    },
-                    {
-                        id: 'chips', name: 'Chips', note: 'Crispy & golden',
-                        items: [
-                            { name: 'Classic Chips', desc: 'Golden and crisp.', price: 4000 },
-                            { name: 'Seasoned Chips', desc: 'Tossed in our house seasoning.', price: 5000 },
-                            { name: 'Cheese Loaded Chips', desc: 'Chips smothered in melted cheese sauce.', price: 9000 },
-                            { name: 'Chicken Loaded Chips', desc: 'Chips loaded with seasoned chicken and sauce.', price: 8500 },
-                            { name: 'Rere Loaded Chips', desc: 'The full works — chicken, cheese, sauces and more.', price: 12000 }
-                        ]
-                    },
-                    {
-                        id: 'platters', name: 'Platters', note: 'Made for sharing',
-                        featured: true,
-                        items: [
-                            { name: 'The Brunch Box', desc: 'Chicken burger + chips + chicken wings + coleslaw + drink.', price: 17000, img: 'Crispy-Chicken-Burger-tall-FS-4512.webp' },
-                            { name: "Couples' Brunch Platter", desc: 'Burgers, wings, chips, chicken, prawns, plantain, salad & dips.', price: 40000, img: 'IMG_0957.JPG' }
-                        ]
+            ],
+            "items": [
+                {
+                    "id": "golden-butter-croissant",
+                    "name": "Golden Butter Croissant",
+                    "price_ngn": 3000,
+                    "category": "bakes",
+                    "description": "Flaky layers of buttery pastry, baked fresh every morning."
+                },
+                {
+                    "id": "chocolate-croissant",
+                    "name": "Chocolate Croissant",
+                    "price_ngn": 3500,
+                    "category": "bakes",
+                    "description": "Pain au chocolat. A flaky croissant wrapped around rich chocolate."
+                },
+                {
+                    "id": "glazed-cinnamon-roll",
+                    "name": "Glazed Cinnamon Roll",
+                    "price_ngn": 3500,
+                    "category": "bakes",
+                    "description": "Soft, pillowy roll swirled with cinnamon sugar and finished with vanilla glaze."
+                },
+                {
+                    "id": "classic-chocolate-chip-cookie",
+                    "name": "Classic Chocolate Chip Cookie",
+                    "price_ngn": 1500,
+                    "category": "bakes",
+                    "description": "Soft, golden cookie full of chocolate chips, baked fresh daily."
+                },
+                {
+                    "id": "chewy-oatmeal-cookie",
+                    "name": "Chewy Oatmeal Cookie",
+                    "price_ngn": 1500,
+                    "category": "bakes",
+                    "description": "Chewy oatmeal cookie, baked fresh daily."
+                },
+                {
+                    "id": "fudgy-chocolate-brownie",
+                    "name": "Fudgy Chocolate Brownie",
+                    "price_ngn": 3000,
+                    "category": "bakes",
+                    "description": "Dense, fudgy and deeply chocolatey."
+                },
+                {
+                    "id": "banana-bread-mini-loaf",
+                    "name": "Homestyle Banana Bread, mini loaf",
+                    "price_ngn": 1500,
+                    "category": "bakes",
+                    "description": "A mini loaf of our moist banana bread. Lovely with coffee.",
+                    "group": "homestyle-banana-bread"
+                },
+                {
+                    "id": "banana-bread-full-loaf",
+                    "name": "Homestyle Banana Bread, full loaf",
+                    "price_ngn": 4500,
+                    "category": "bakes",
+                    "description": "A full loaf of our moist banana bread, made for sharing.",
+                    "group": "homestyle-banana-bread"
+                },
+                {
+                    "id": "homemade-chin-chin",
+                    "name": "Homemade Chin-Chin",
+                    "price_ngn": 2500,
+                    "category": "bakes",
+                    "description": "Crunchy, lightly sweet fried bites. The Nigerian favourite."
+                },
+                {
+                    "id": "mini-celebration-cake-5-inch",
+                    "name": "Mini Celebration Cake, 5-inch",
+                    "price_ngn": 5000,
+                    "category": "cakes",
+                    "description": "Vanilla with vanilla buttercream, chocolate with chocolate buttercream, or red velvet with cream cheese frosting. A small cake for the family table.",
+                    "options": {
+                        "label": "Flavour",
+                        "choices": [
+                            "Vanilla",
+                            "Chocolate",
+                            "Red Velvet"
+                        ],
+                        "price_changes_with_choice": false
                     }
-                ],
-                drinks: {
-                    id: 'brunch-drinks', name: 'Brunch Drinks & Cocktails',
-                    // price: null shows "Ask staff" and hides the Add button — swap in the real price to make an item orderable
-                    groups: [
-                        { name: 'Refreshments & Coffee', items: [
-                            { name: 'Fresh Citrus Juice', price: null }, { name: 'Fresh Fruit Smoothie', price: null }, { name: 'Milkshake', price: null },
-                            { name: 'Iced Coffee', price: null }, { name: 'Cappuccino', price: null }, { name: 'Café Latte', price: null },
-                            { name: 'Hot Chocolate', price: null }, { name: 'Tea', price: null }
-                        ]},
-                        { name: 'Cocktails', items: [
-                            { name: 'Long Island', price: 14000 }, { name: 'Mojito', price: 9000 }, { name: 'Piña Colada', price: 10000 },
-                            { name: 'Strawberry Daiquiri', price: 10000 }, { name: 'Tequila Sunrise', price: 9000 },
-                            { name: 'Margarita', price: 10000 }, { name: 'Cosmopolitan', price: 10000 }
-                        ]}
+                },
+                {
+                    "id": "naija-saturday-special",
+                    "name": "Naija Saturday Special",
+                    "price_ngn": 10000,
+                    "category": "breakfast",
+                    "description": "A proper Nigerian Saturday morning. Hot akara, smooth pap, boiled eggs and fried plantain. Saturdays only.",
+                    "badge": "Saturdays only"
+                },
+                {
+                    "id": "the-full-english",
+                    "name": "The Full English",
+                    "price_ngn": 18500,
+                    "category": "breakfast",
+                    "description": "Eggs, bacon, sausages, mushrooms, baked beans, grilled tomatoes and fluffy pancakes, with a free Americano, latte or tea."
+                },
+                {
+                    "id": "grand-breakfast-board-for-two",
+                    "name": "Grand Breakfast Board, for Two",
+                    "price_ngn": 34000,
+                    "category": "breakfast",
+                    "description": "A sharing board of pancakes, waffles, eggs, baked beans, bacon, sausages, grilled tomatoes, croissant, fresh fruit and sautéed mushrooms. A free Americano, latte or tea for each of you."
+                },
+                {
+                    "id": "the-family-table-for-four",
+                    "name": "The Family Table, for Four",
+                    "price_ngn": 50000,
+                    "category": "breakfast",
+                    "description": "The Grand Breakfast Board made bigger for the whole family, with chips for the little ones. Pancakes, waffles, eggs, sausages, baked beans, mushrooms, croissants and fruit. A free Americano, latte or tea for each of you.",
+                    "seasonal_line": "Christmas morning for the whole family."
+                },
+                {
+                    "id": "the-bakery-special",
+                    "name": "The Bakery Special",
+                    "price_ngn": 25000,
+                    "category": "boxes_and_platters",
+                    "description": "Our morning bakes in one box. A croissant, a chocolate croissant, a cinnamon roll and banana bread, with a doughnut, a muffin or scone, a fruit tart and a meat pie. Jam and butter on the side, plus a soda or malt (35cl).",
+                    "options": [
+                        {
+                            "label": "Muffin or scone",
+                            "choices": [
+                                "Muffin",
+                                "Scone"
+                            ]
+                        },
+                        {
+                            "label": "Drink",
+                            "choices": [
+                                "Soda",
+                                "Malt"
+                            ],
+                            "size": "35cl"
+                        }
                     ]
+                },
+                {
+                    "id": "brunch-in-a-box",
+                    "name": "Brunch in a Box!",
+                    "price_ngn": 28000,
+                    "category": "boxes_and_platters",
+                    "description": "Two mini chicken burgers, crispy wings and nuggets, and creamy coleslaw, with a soda or malt (35cl). Loaded fries option available.",
+                    "options": [
+                        {
+                            "label": "Drink",
+                            "choices": [
+                                "Soda",
+                                "Malt"
+                            ],
+                            "size": "35cl"
+                        }
+                    ]
+                },
+                {
+                    "id": "small-chops-party-box",
+                    "name": "Small Chops Party Box",
+                    "price_ngn": 18000,
+                    "category": "boxes_and_platters",
+                    "description": "Small chops for any celebration. Spring rolls, samosas, puff puff, chicken wings and chips, with pepper sauce and coleslaw."
+                },
+                {
+                    "id": "americano",
+                    "name": "Americano",
+                    "price_ngn": 3500,
+                    "category": "drinks",
+                    "description": "Espresso with hot water. Smooth and strong."
+                },
+                {
+                    "id": "espresso",
+                    "name": "Espresso",
+                    "price_ngn": 3000,
+                    "category": "drinks",
+                    "description": "Single shot of rich, bold espresso."
+                },
+                {
+                    "id": "cappuccino",
+                    "name": "Cappuccino",
+                    "price_ngn": 5000,
+                    "category": "drinks",
+                    "description": "Espresso with steamed milk and thick foam."
+                },
+                {
+                    "id": "latte",
+                    "name": "Latte",
+                    "price_ngn": 5000,
+                    "category": "drinks",
+                    "description": "Espresso with lots of steamed milk and light foam."
+                },
+                {
+                    "id": "house-iced-latte",
+                    "name": "House Iced Latte",
+                    "price_ngn": 6000,
+                    "category": "drinks",
+                    "description": "Iced espresso with cold milk over ice. Our house favourite."
+                },
+                {
+                    "id": "english-breakfast-tea",
+                    "name": "English Breakfast Tea",
+                    "price_ngn": 3000,
+                    "category": "drinks",
+                    "description": "Classic black tea, served with milk and sugar."
+                },
+                {
+                    "id": "hot-chocolate",
+                    "name": "Hot Chocolate",
+                    "price_ngn": 7000,
+                    "category": "drinks",
+                    "description": "Rich, creamy hot chocolate with whipped cream."
+                },
+                {
+                    "id": "chocolate-milkshake",
+                    "name": "Chocolate Milkshake",
+                    "price_ngn": 7000,
+                    "category": "drinks",
+                    "description": "Chocolate shake with chocolate sauce."
+                },
+                {
+                    "id": "christmas-fruit-cake-5-inch",
+                    "name": "Christmas Fruit Cake, 5-inch",
+                    "price_ngn": 10000,
+                    "category": "christmas",
+                    "description": "Rich fruit cake with mixed dried fruits and nuts. A Christmas table classic."
+                },
+                {
+                    "id": "secret-santa-box",
+                    "name": "The Secret Santa Box",
+                    "price_ngn": 16500,
+                    "category": "christmas",
+                    "description": "Nine treats in one gift box. Three chocolate chip cookies, three oatmeal cookies and three brownies. Made for gift swaps, office draws and Christmas giving."
+                },
+                {
+                    "id": "christmas-hampers",
+                    "name": "Christmas Hampers",
+                    "price_ngn": null,
+                    "category": "christmas",
+                    "description": "Made to order in three sizes. Tell us your budget and who it is for, and we will build it.",
+                    "price_display": "Custom",
+                    "cta": "Order on WhatsApp"
                 }
-            }
+            ]
         };
+
+        // One switch for the whole Christmas season. Set to false and the
+        // Christmas section, its nav links and its home-page blocks all hide.
+        const SHOW_CHRISTMAS = true;
+
+        // Photos stay with the item they were already attached to.
+        const MENU_IMAGES = {
+            'grand-breakfast-board-for-two': 'grand-breakfast-board.jpg',
+            'the-full-english': 'BRBR7868.jpeg',
+            // Added from the photo shoot of 26 and 27 November 2026
+            'naija-saturday-special': 'naija-saturday-special.jpg'
+        };
+
+        // Photos that need a taller frame so nothing is cut off (the full Saturday plate with pap and pepper sauce)
+        const MENU_IMAGE_RATIO = { 'naija-saturday-special': '3 / 4' };
+
+        // Sections shown as photo cards (items with a photo) and rows (items without)
+        const CARD_SECTIONS = ['breakfast', 'boxes_and_platters', 'christmas'];
+
+        // Short line under the Christmas heading
+        const CHRISTMAS_NOTE = 'Christmas orders are open. Send your order on WhatsApp and a deposit confirms it. Pickup and delivery run from 19 to 24 December. Ordering for an office, school or church? Orders of 10 or more close on Friday 11 December.';
 
         /* =========================================================
            MEAL BUILDER CONFIGS
@@ -894,12 +1147,6 @@
             }
         };
 
-        const BANKS = [
-            { bank: 'First Bank', name: 'RERE LIMITED', number: '2024915885' },
-            { bank: 'Access Bank', name: 'RERE LIMITED', number: '0107291650' },
-            { bank: 'UBA', name: 'RERE AND CO SERVICES', number: '1024314618' }
-        ];
-
         const WHATSAPP_NUMBER = '2349166729573';
 
         /* =========================================================
@@ -919,118 +1166,119 @@
         /* =========================================================
            MENU RENDERING
            ========================================================= */
-        let currentCourse = 'breakfast';
+        function menuSections() {
+            return MENU_DATA.categories
+                .filter(c => SHOW_CHRISTMAS || c.id !== 'christmas')
+                .map(c => ({ id: c.id, name: c.heading, items: MENU_DATA.items.filter(i => i.category === c.id) }));
+        }
 
-        function allItems(section) {
-            if (section.groups) return section.groups.flatMap(g => g.items);
-            return section.items || [];
+        function itemById(id) { return MENU_DATA.items.find(i => i.id === id); }
+
+        function itemOptions(item) {
+            if (!item.options) return [];
+            return Array.isArray(item.options) ? item.options : [item.options];
+        }
+
+        function optionsHTML(item) {
+            return itemOptions(item).map((o, n) => `
+                <label class="opt-row">
+                    <span>${esc(o.label)}</span>
+                    <select id="opt-${esc(item.id)}-${n}" aria-label="${esc(o.label)} for ${esc(item.name)}">
+                        ${o.choices.map(c => `<option value="${esc(c)}">${esc(c)}${o.size ? ' (' + esc(o.size) + ')' : ''}</option>`).join('')}
+                    </select>
+                </label>`).join('');
+        }
+
+        function itemAction(item, cls) {
+            if (item.cta) {
+                const msg = 'Hello Rereandco! I would like to order ' + item.name + '. My budget is __ and it is for __.';
+                return `<a class="add-cart-text" href="${waLink(msg)}" target="_blank" rel="noopener">${esc(item.cta)} <span>→</span></a>`;
+            }
+            if (cls === 'card') {
+                return `<button class="add-cart-text" onclick="addMenuItem('${esc(item.id)}', event)">Add to Order <span>+</span></button>`;
+            }
+            return `<button class="row-add" aria-label="Add ${esc(item.name)} to order" onclick="addMenuItem('${esc(item.id)}', event)">+</button>`;
+        }
+
+        function priceText(item) {
+            return item.price_ngn === null ? (item.price_display || 'Custom') : naira(item.price_ngn);
+        }
+
+        function seasonalLine(item) {
+            return (item.seasonal_line && SHOW_CHRISTMAS) ? `<p class="seasonal-line">${esc(item.seasonal_line)}</p>` : '';
         }
 
         function itemCardHTML(item) {
-            const orderable = item.price !== null;
             return `
             <div class="menu-item-card">
-                <div class="img-container"><img loading="lazy" src="${esc(item.img)}" alt="${esc(item.name)}"></div>
-                ${item.tag ? `<span class="item-tag">${esc(item.tag)}</span>` : ''}
+                <div class="img-container" ${MENU_IMAGE_RATIO[item.id] ? `style="aspect-ratio: ${MENU_IMAGE_RATIO[item.id]};"` : ''}><img loading="lazy" src="${esc(MENU_IMAGES[item.id])}" alt="${esc(item.name)}"></div>
+                ${item.badge ? `<span class="item-tag">${esc(item.badge)}</span>` : ''}
                 <h3>${esc(item.name)}</h3>
-                <p class="desc">${esc(item.desc)}</p>
+                <p class="desc">${esc(item.description)}</p>
+                ${seasonalLine(item)}
+                ${optionsHTML(item)}
                 <div class="card-bottom">
-                    <span class="price">${orderable ? naira(item.price) : 'Price on request'}</span>
-                    ${orderable ? `<button class="add-cart-text" onclick="addToCart('${esc(item.name)}', ${item.price}, event)">Add to Order <span>+</span></button>` : ''}
+                    <span class="price">${priceText(item)}</span>
+                    ${itemAction(item, 'card')}
                 </div>
             </div>`;
         }
 
         function itemRowHTML(item) {
-            const orderable = item.price !== null;
             return `
             <div class="menu-row">
                 <div class="menu-row-main">
                     <div class="menu-row-title">
                         <h4>${esc(item.name)}</h4>
-                        ${item.tag ? `<span class="item-tag" style="margin:0;">${esc(item.tag)}</span>` : ''}
+                        ${item.badge ? `<span class="item-tag" style="margin:0;">${esc(item.badge)}</span>` : ''}
                     </div>
-                    <p class="desc">${esc(item.desc)}</p>
+                    <p class="desc">${esc(item.description)}</p>
+                    ${seasonalLine(item)}
+                    ${optionsHTML(item)}
                 </div>
                 <div class="menu-row-side">
-                    <span class="price ${orderable ? '' : 'ask'}">${orderable ? naira(item.price) : 'Ask staff'}</span>
-                    ${orderable ? `<button class="row-add" aria-label="Add ${esc(item.name)} to order" onclick="addToCart('${esc(item.name)}', ${item.price}, event)">+</button>` : ''}
+                    <span class="price ${item.price_ngn === null ? 'ask' : ''}">${priceText(item)}</span>
+                    ${itemAction(item, 'row')}
                 </div>
             </div>`;
         }
 
-        function drinkRowHTML(item) {
-            const orderable = item.price !== null && item.price !== undefined;
-            return `<li>
-                <span class="d-name">${esc(item.name)}</span>
-                <span class="d-right">
-                    <span class="d-price ${orderable ? '' : 'ask'}">${orderable ? naira(item.price) : 'Ask staff'}</span>
-                    ${orderable ? `<button class="drink-add" aria-label="Add ${esc(item.name)} to order" onclick="addToCart('${esc(item.name)}', ${item.price}, event)">+</button>` : ''}
-                </span>
-            </li>`;
+        // Items that share a group (the two banana breads) sit together under one look
+        function rowsHTML(items) {
+            const out = [];
+            const done = new Set();
+            items.forEach(item => {
+                if (item.group) {
+                    if (done.has(item.group)) return;
+                    done.add(item.group);
+                    out.push(`<div class="item-group">${items.filter(i => i.group === item.group).map(itemRowHTML).join('')}</div>`);
+                } else {
+                    out.push(itemRowHTML(item));
+                }
+            });
+            return out.join('');
         }
 
         function renderMenu() {
-            const course = MENU[currentCourse];
-            const nav = document.getElementById('section-nav-inner');
-            const content = document.getElementById('menu-content');
-
-            nav.innerHTML = course.sections.map(s =>
+            const sections = menuSections();
+            document.getElementById('section-nav-inner').innerHTML = sections.map(s =>
                 `<button class="section-link" data-section="${s.id}" onclick="jumpToSection('${s.id}')">${esc(s.name)}</button>`
-            ).join('') + `<button class="section-link" data-section="${course.drinks.id}" onclick="jumpToSection('${course.drinks.id}')">${esc(course.drinks.name)}</button>`;
+            ).join('');
 
             let html = '';
-            course.sections.forEach(section => {
+            sections.forEach(section => {
                 html += `<section class="menu-section" id="sec-${section.id}">
-                    <div class="menu-section-head">
-                        <h2>${esc(section.name)}</h2>
-                        <span>${esc(section.note || '')}</span>
-                    </div>`;
+                    <div class="menu-section-head"><h2>${esc(section.name)}</h2></div>`;
+                if (section.id === 'christmas') html += `<div class="course-note" style="margin-top:0;margin-bottom:30px;">${esc(CHRISTMAS_NOTE)}</div>`;
 
-                if (section.featured) {
-                    const withImg = allItems(section).filter(i => i.img);
-                    const withoutImg = allItems(section).filter(i => !i.img);
-                    if (withImg.length) html += `<div class="product-grid">${withImg.map(itemCardHTML).join('')}</div>`;
-                    if (withoutImg.length) html += `<div class="menu-list" style="margin-top:40px;">${withoutImg.map(itemRowHTML).join('')}</div>`;
-                } else if (section.groups) {
-                    html += `<div class="menu-list">`;
-                    section.groups.forEach(g => {
-                        html += `<div class="sub-group-label">${esc(g.label)}</div>`;
-                        html += g.items.map(itemRowHTML).join('');
-                    });
-                    html += `</div>`;
-                } else {
-                    html += `<div class="menu-list">${section.items.map(itemRowHTML).join('')}</div>`;
-                }
-                html += `</section>`;
+                const cards = CARD_SECTIONS.includes(section.id) ? section.items.filter(i => MENU_IMAGES[i.id]) : [];
+                const rows = section.items.filter(i => !cards.includes(i));
+                if (cards.length) html += `<div class="product-grid">${cards.map(itemCardHTML).join('')}</div>`;
+                if (rows.length) html += `<div class="menu-list" ${cards.length ? 'style="margin-top:40px;"' : ''}>${rowsHTML(rows)}</div>`;
+                html += '</section>';
             });
-
-            // Drinks — display only
-            const d = course.drinks;
-            html += `<section class="menu-section" id="sec-${d.id}">
-                <div class="menu-section-head">
-                    <h2>${esc(d.name)}</h2>
-                    <span>Served all day</span>
-                </div>
-                <div class="drinks-grid">
-                    ${d.groups.map(g => `
-                        <div class="drink-group">
-                            <h4>${esc(g.name)}</h4>
-                            <ul>${g.items.map(drinkRowHTML).join('')}</ul>
-                        </div>`).join('')}
-                </div>
-                <div class="drinks-note">Drinks are served fresh to order. Items marked "Ask staff" don't have a listed price yet — message us on WhatsApp and we'll confirm it for you.</div>
-            </section>`;
-
-            content.innerHTML = html;
+            document.getElementById('menu-content').innerHTML = html;
             observeReveals();
-        }
-
-        function showCourse(course) {
-            currentCourse = course;
-            document.querySelectorAll('.course-tab').forEach(t => t.classList.toggle('active', t.dataset.course === course));
-            renderMenu();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function jumpToSection(id) {
@@ -1040,19 +1288,32 @@
             window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior: 'smooth' });
         }
 
-        // Which signature dishes appear on the home page — edit this list to change them
+        // Hides every element marked class="xmas-only" when the Christmas switch is off
+        // The WhatsApp button steps aside while the hero or the footer is on screen
+        function initWaFloat() {
+            const btn = document.getElementById('wa-float');
+            if (!btn || !('IntersectionObserver' in window)) return;
+            const seen = new Set();
+            const io = new IntersectionObserver(entries => {
+                entries.forEach(e => { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+                btn.classList.toggle('wa-away', seen.size > 0);
+            }, { threshold: 0.35 });
+            document.querySelectorAll('.hero, footer').forEach(el => io.observe(el));
+        }
+
+        function applySeasonal() {
+            document.querySelectorAll('.xmas-only').forEach(el => { el.hidden = !SHOW_CHRISTMAS; });
+        }
+
+        // Which dishes appear on the home page (by menu id). Only items with a photo can appear.
         const HOME_FEATURED = [
-            'Rereandco Breakfast Board',
-            'Rereandco Grand Breakfast',
-            'Chicken & Waffle',
-            'French Toast Royale'
+            'grand-breakfast-board-for-two',
+            'the-full-english',
+            'naija-saturday-special'
         ];
 
         function renderFeatured() {
-            const allBreakfast = MENU.breakfast.sections.flatMap(s => allItems(s));
-            const picks = HOME_FEATURED
-                .map(name => allBreakfast.find(i => i.name === name))
-                .filter(i => i && i.img); // itemCardHTML requires a photo — skip any pick that doesn't have one
+            const picks = HOME_FEATURED.map(itemById).filter(i => i && MENU_IMAGES[i.id]);
             document.getElementById('featured-grid').innerHTML = picks.map(itemCardHTML).join('');
             balanceFeatured();
         }
@@ -1269,6 +1530,25 @@
             }
         }
 
+        // Adds a menu item by id. Items with options (cake flavour, drink choice) carry the choice in the cart line.
+        function addMenuItem(id, event) {
+            const item = itemById(id);
+            if (!item || item.price_ngn === null) return;
+            const opts = itemOptions(item);
+            if (!opts.length) { addToCart(item.name, item.price_ngn, event); return; }
+            const detail = opts.map((o, n) => {
+                const el = document.getElementById('opt-' + id + '-' + n);
+                return o.label + ': ' + (el ? el.value : o.choices[0]) + (o.size ? ' (' + o.size + ')' : '');
+            }).join(', ');
+            const key = id + '|' + detail;
+            const existing = cart.find(i => i.id === key);
+            if (existing) existing.qty += 1;
+            else cart.push({ id: key, name: item.name, price: item.price_ngn, qty: 1, detail });
+            saveCart();
+            updateCartUI();
+            showToast(item.name + ' added to your order');
+        }
+
         function changeQty(index, delta) {
             const item = cart[index];
             if (!item) return;
@@ -1306,7 +1586,7 @@
             checkoutBtn.disabled = cart.length === 0;
 
             if (!cart.length) {
-                container.innerHTML = `<div class="cart-empty">Your order is beautifully empty.<br>Add something from the menu — or build your own plate.</div>`;
+                container.innerHTML = `<div class="cart-empty">Your order is beautifully empty.<br>Add something from the menu or the Christmas list.</div>`;
             } else {
                 container.innerHTML = cart.map((item, i) => `
                     <div class="cart-item">
@@ -1373,7 +1653,7 @@
             const note = noteInput && noteInput.value.trim();
             let msg = 'Hello Rereandco! I would like to place an order:\n\n';
             cart.forEach(item => {
-                msg += `• ${item.name} × ${item.qty} — ${naira(item.price * item.qty)}\n`;
+                msg += `• ${item.name} × ${item.qty}: ${naira(item.price * item.qty)}\n`;
                 if (item.detail) msg += `   (${item.detail})\n`;
             });
             msg += `\nTotal: ${naira(cartTotal())}\n\n`;
@@ -1411,7 +1691,31 @@
         /* =========================================================
            PAGE ROUTING
            ========================================================= */
-        const VALID_PAGES = ['home', 'menu', 'create', 'story'];
+        // 'create' (Build Your Meal) is switched off until its options are costed.
+        // To bring it back: add 'create' here and restore its two nav buttons.
+        const VALID_PAGES = ['home', 'menu', 'story'];
+
+        function goChristmas() {
+            showPage('menu');
+            setTimeout(() => jumpToSection('christmas'), 80);
+        }
+
+        // Every WhatsApp link on the page is built here, from the one number above
+        function waLink(text) {
+            return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+        }
+        function setWhatsAppLinks() {
+            const links = {
+                'wa-float': 'Hello Rereandco! I would like to ask about ',
+                'wa-footer': 'Hello Rereandco! I would like to ask about ',
+                'wa-christmas': 'Hello Rereandco! I would like to place a Christmas order.',
+                'wa-offices': 'Hello Rereandco! Please send me the Christmas price sheet for a group order. We need about __ hampers by __ December.'
+            };
+            Object.entries(links).forEach(([id, text]) => {
+                const el = document.getElementById(id);
+                if (el) el.href = waLink(text);
+            });
+        }
 
         function showPage(pageId, updateHash = true) {
             if (!VALID_PAGES.includes(pageId)) pageId = 'home';
@@ -1455,21 +1759,17 @@
            TESTIMONIALS / FAQ / REVEALS
            ========================================================= */
         const testimonials = [
-            { name: "Chidinma O.", rating: 5.0, date: "06/09/2026",
-              quote: "\"Pure perfection in every bite. You can really taste the handcrafted quality and the passion behind their baking.\"" },
-            { name: "Olumide A.", rating: 4.3, date: "22/07/2026",
-              quote: "\"The Chicken & Waffle is worth the trip on its own. Service was a little slow on a busy Saturday, but the food more than made up for it.\"" },
-            { name: "Amina S.", rating: 4.6, date: "14/08/2026",
-              quote: "\"My absolute go-to for weekend mornings. The Couples' Brunch Platter is massive, fresh, and the aesthetic vibes are unmatched.\"" },
-            { name: "Tamuno B.", rating: 4.8, date: "29/05/2026",
-              quote: "\"Ordered the Breakfast Board for two and it fed three of us comfortably. Everything arrived hot and beautifully packaged.\"" }
+            // Real Google reviews, quoted from the reviewers' own words. "date" is how Google shows the review's age.
+            { name: "Wariku Fredrick-Enweliku", date: "A year ago",
+              quote: "\"The best full English breakfast I've had was at Rereandco. Scenic atmosphere, family friendly, delicious food, great staff and absolute value for money.\"" },
+            { name: "Mimi DD", date: "5 years ago",
+              quote: "\"I had the best breakfast here yesterday! Their chocolate cake is amazing. The chef even came out to ask how the meal was.\"" },
+            { name: "Cosmas Ugwoke", date: "5 years ago",
+              quote: "\"Nice and cozy. Best cake plug. Best place for your English breakfast, brunch and lunch. Tasty meal and excellent management team.\"" },
+            { name: "Henry Mazi-Njoku", date: "4 years ago",
+              quote: "\"Small, cute sit out for that quiet moment with a partner or a group chill. Nice woody accords and earthy aesthetics. Easy to locate and commute to.\"" }
         ];
         let currentTesti = 0;
-
-        function starsFor(rating) {
-            const filled = Math.round(rating);
-            return '★'.repeat(filled) + '☆'.repeat(Math.max(0, 5 - filled));
-        }
 
         function updateTestimonial() {
             const card = document.getElementById('testi-card');
@@ -1479,8 +1779,6 @@
                 document.getElementById('t-name').innerText = t.name;
                 document.getElementById('t-quote').innerText = t.quote;
                 document.getElementById('t-date').innerText = t.date;
-                document.getElementById('t-rating').innerText = t.rating.toFixed(1);
-                document.getElementById('t-stars').firstChild.nodeValue = starsFor(t.rating) + ' ';
                 card.style.opacity = '1';
             }, 300);
         }
@@ -1530,14 +1828,75 @@
         });
 
         /* =========================================================
+           HOME: PLATES IN A RING, THEN THE FULL BOARD
+           Scroll drives it. Reduced motion or no JS keeps the plain layout.
+           ========================================================= */
+        function initRing() {
+            const section = document.getElementById('ring-section');
+            const track = document.getElementById('ring-track');
+            const stage = document.getElementById('ring-stage');
+            const board = document.getElementById('ring-board');
+            if (!section || !track || !stage || !board) return;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            section.classList.add('ring-live');
+
+            const plates = Array.from(stage.querySelectorAll('.ring-plate'));
+            const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+            const ease = t => t * t * (3 - 2 * t);
+            let ticking = false;
+
+            function update() {
+                ticking = false;
+                if (!document.getElementById('page-home').classList.contains('active')) return;
+                const r = track.getBoundingClientRect();
+                const stickTop = 76;
+                const span = track.offsetHeight - stage.offsetHeight;
+                const p = span > 0 ? clamp((stickTop - r.top) / span, 0, 1) : 0;
+                const sw = stage.clientWidth, sh = stage.clientHeight;
+                const d = plates[0].offsetWidth;
+                // The ring is an ellipse that uses the whole stage, so every dish sits apart.
+                // 0 to 0.30: ring held fully open. 0.30 to 0.70: plates draw in. 0.60 to 0.90: board appears.
+                const Rx = Math.max(60, sw / 2 - d / 2 - 12);
+                const Ry = Math.max(60, (sh - 150) / 2 - d / 2 - 34);
+                const m = ease(clamp((p - 0.4) / 0.3, 0, 1));
+                const k = 1 - 0.92 * m;
+                const spin = p * 0.15;
+                const fade = 1 - clamp((p - 0.62) / 0.2, 0, 1);
+                plates.forEach((el, i) => {
+                    const a = -Math.PI / 2 + i * 2 * Math.PI / plates.length + spin;
+                    const sc = 1 - 0.4 * m;
+                    el.style.transform = 'translate(' + (Rx * k * Math.cos(a)).toFixed(1) + 'px,' + (Ry * k * Math.sin(a) - 70).toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')';
+                    el.style.opacity = fade.toFixed(3);
+                    const label = el.querySelector('span');
+                    if (label) label.style.opacity = (1 - clamp((p - 0.38) / 0.1, 0, 1)).toFixed(3);
+                });
+                const b = ease(clamp((p - 0.68) / 0.27, 0, 1));
+                board.style.opacity = b.toFixed(3);
+                board.style.transform = 'translate(-50%, -50%) scale(' + (0.82 + 0.18 * b).toFixed(3) + ')';
+                section.classList.toggle('ring-done', p > 0.9);
+            }
+
+            function onScroll() {
+                if (!ticking) { ticking = true; requestAnimationFrame(update); }
+            }
+            window.addEventListener('scroll', onScroll, { passive: true });
+            window.addEventListener('resize', onScroll);
+            update();
+        }
+
+        /* =========================================================
            INIT
            ========================================================= */
+        applySeasonal();
+        initWaFloat();
+        initRing();
         renderFeatured();
         renderMenu();
         renderBuilderModes();
         renderBuilderSteps();
         updateBuildSummary();
         updateCartUI();
+        setWhatsAppLinks();
         showPage((location.hash || '#home').slice(1), false);
         observeReveals();
     </script>
