@@ -11,7 +11,7 @@
     <meta property="og:title" content="Rereandco Café & Patisserie, Port Harcourt">
     <meta property="og:description" content="Breakfast boards, fresh bakes, coffee and Christmas hampers. Order on WhatsApp.">
     <meta property="og:url" content="https://rereandco.netlify.app/">
-    <meta property="og:image" content="https://rereandco.netlify.app/DCCT4399.JPG">
+    <meta property="og:image" content="https://rereandco.netlify.app/grand-breakfast-board.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="logo-mark.png">
     <link rel="apple-touch-icon" href="logo-green.jpg">
@@ -268,10 +268,10 @@
         .story-content { max-width: 700px; margin: 0 auto; font-size: 1.1rem; line-height: 1.8; color: var(--muted); text-align: center; padding-bottom: 80px;}
         .story-content p { margin-bottom: 22px; }
         .circle-layout { display: flex; justify-content: center; align-items: center; margin: 60px 0; }
-        .circle { width: 300px; height: 300px; border-radius: 50%; object-fit: cover; border: 4px solid var(--cream); box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
-        .circle-1 { z-index: 1; margin-right: -50px; }
-        .circle-2 { z-index: 2; width: 350px; height: 350px; }
-        .circle-3 { z-index: 1; margin-left: -50px; }
+        .circle { width: 240px; height: 240px; border-radius: 50%; object-fit: cover; border: 6px solid #fff; box-shadow: 0 14px 34px rgba(27,43,36,0.18); }
+        .circle-1 { z-index: 1; margin-right: -70px; transform: translateY(30px); }
+        .circle-2 { z-index: 2; width: 340px; height: 340px; }
+        .circle-3 { z-index: 1; margin-left: -70px; transform: translateY(30px); }
 
         /* --- CART SLIDE-OUT (premium dark) --- */
         .cart-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); z-index: 999; display: none; opacity: 0; transition: 0.3s; }
@@ -337,13 +337,33 @@
         .pay-success h3 { font-size: 1.6rem; font-style: italic; margin-bottom: 14px; }
         .pay-success p { font-size: 13.5px; color: rgba(243,233,223,0.7); line-height: 1.8; max-width: 380px; margin: 0 auto; }
 
-        /* --- HOME: FROM THE KITCHEN GALLERY --- */
-        .kitchen-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-        .kitchen-tile { position: relative; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; background: var(--cream-soft); }
-        .kitchen-tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
-        .kitchen-tile:hover img { transform: scale(1.04); }
-        .kitchen-tile span { position: absolute; left: 12px; bottom: 12px; padding: 6px 14px; border-radius: 50px; background: rgba(27,43,36,0.78); color: var(--cream); font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; }
-        @media (max-width: 900px) { .kitchen-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
+        /* --- HOME: PLATES IN A RING, THEN THE FULL BOARD ---
+           Default (no JS, reduced motion): a row of plates, then the board.
+           With JS the .ring-live class pins the stage and the scroll drives the motion. */
+        .ring-section { padding-top: 70px; }
+        .ring-track { position: relative; }
+        .ring-stage { --d: clamp(72px, 20vw, 150px); display: flex; flex-wrap: wrap; justify-content: center; gap: 22px 16px; max-width: 760px; margin: 0 auto; }
+        .ring-plate { position: relative; width: var(--d); height: var(--d); }
+        .ring-plate img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 3px solid var(--cream); box-shadow: 0 10px 28px rgba(27,43,36,0.22); display: block; }
+        .ring-plate span { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: 8px; white-space: nowrap; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); }
+        .ring-board { position: relative; width: min(100%, 420px); aspect-ratio: 3 / 4; margin: 40px auto 0; border-radius: 18px; overflow: hidden; box-shadow: 0 18px 44px rgba(27,43,36,0.28); background: var(--cream-soft); flex-basis: 100%; }
+        .ring-board img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .ring-caption { flex-basis: 100%; text-align: center; margin-top: 20px; }
+        .ring-caption h3 { font-size: 1.5rem; font-style: italic; color: var(--green-deep); margin-bottom: 6px; }
+        .ring-caption p { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+        .ring-caption .btn-dark { display: inline-block; padding: 14px 28px; background: var(--green-deep); color: var(--cream); border-radius: 50px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; border: none; cursor: pointer; font-family: var(--font-sans); }
+        .ring-caption .btn-dark:hover { background: var(--green); }
+        .ring-live .ring-track { height: 240vh; }
+        .ring-live .ring-stage { display: block; position: sticky; top: 76px; height: calc(100vh - 96px); max-height: 700px; }
+        .ring-live .ring-plate { position: absolute; left: 50%; top: 50%; margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); will-change: transform, opacity; }
+        .ring-live .ring-board { position: absolute; left: 50%; top: calc(50% - 70px); margin: 0; height: min(calc(100% - 150px), 520px); width: auto; transform: translate(-50%, -50%); opacity: 0; will-change: transform, opacity; }
+        .ring-live .ring-caption { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; }
+        .ring-live .ring-caption .ring-cap-a, .ring-live .ring-caption .ring-cap-b { transition: opacity 0.3s ease; }
+        .ring-live .ring-cap-b { display: none; }
+        @media (max-width: 600px) { .ring-plate span { display: none; } }
+        .ring-live.ring-done .ring-cap-a { display: none; }
+        .ring-live.ring-done .ring-cap-b { display: block; }
+        .ring-live .ring-caption .ring-cap-a p { margin: 0; }
 
         /* --- FLOATING WHATSAPP BUTTON --- */
         .wa-float { position: fixed; right: 20px; bottom: 20px; z-index: 90; display: inline-flex; align-items: center; gap: 10px; background: var(--green-deep); color: var(--cream); text-decoration: none; padding: 13px 20px; border-radius: 50px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; box-shadow: 0 12px 30px rgba(0,0,0,0.28); border: 1px solid var(--gold); transition: transform 0.25s ease, background 0.25s ease; }
@@ -398,9 +418,11 @@
             .hero-title { margin-top: 15vh; }
             .hero-break { display: block; }
             .hero-bottom { flex-direction: column; align-items: flex-start; gap: 30px; margin-bottom: 30px; }
-            .circle-layout { flex-direction: column; }
-            .circle-1, .circle-3 { display: none; }
-            .circle-2 { width: min(300px, 70vw); height: min(300px, 70vw); }
+            .circle-layout { flex-direction: row; margin: 40px 0; }
+            .circle { width: 110px; height: 110px; border-width: 4px; }
+            .circle-1 { margin-right: -25px; transform: translateY(18px); }
+            .circle-2 { width: 170px; height: 170px; }
+            .circle-3 { margin-left: -25px; transform: translateY(18px); }
             .nav-links { display: none; }
             .nav-toggle { display: flex; }
             .cart-panel { width: 100%; right: -100%; }
@@ -487,19 +509,29 @@
             </div>
         </section>
 
-        <!-- From the Kitchen gallery -->
-        <section class="container" style="padding-top: 70px;">
+        <!-- Plates in a ring, then the full board -->
+        <section class="container ring-section" id="ring-section">
             <span class="section-label">From The Kitchen</span>
-            <div class="grid-header" style="margin-bottom: 36px;">
-                <h2>Every Part Of The Plate</h2>
+            <div class="grid-header" style="margin-bottom: 28px;">
+                <h2>Five Plates, One Board</h2>
             </div>
-            <div class="kitchen-grid reveal">
-                <div class="kitchen-tile"><img loading="lazy" src="kitchen-waffles.jpg" alt="Golden waffles on a dark plate"><span>Waffles</span></div>
-                <div class="kitchen-tile"><img loading="lazy" src="kitchen-pancakes.jpg" alt="Two fluffy pancakes on a dark plate"><span>Pancakes</span></div>
-                <div class="kitchen-tile"><img loading="lazy" src="kitchen-hash-browns.jpg" alt="Crisp hash browns on a dark plate"><span>Hash browns</span></div>
-                <div class="kitchen-tile"><img loading="lazy" src="kitchen-sausages.jpg" alt="Grilled sausages on a white plate"><span>Sausages</span></div>
-                <div class="kitchen-tile"><img loading="lazy" src="kitchen-coffee.jpg" alt="A cup of black coffee"><span>Coffee</span></div>
-                <div class="kitchen-tile"><img loading="lazy" src="kitchen-board.jpg" alt="A full breakfast board on a wooden table"><span>The whole board</span></div>
+            <div class="ring-track" id="ring-track">
+                <div class="ring-stage" id="ring-stage">
+                    <div class="ring-plate"><img loading="lazy" src="kitchen-waffles.jpg" alt="Golden waffles on a dark plate"><span>Waffles</span></div>
+                    <div class="ring-plate"><img loading="lazy" src="kitchen-pancakes.jpg" alt="Two fluffy pancakes on a dark plate"><span>Pancakes</span></div>
+                    <div class="ring-plate"><img loading="lazy" src="kitchen-hash-browns.jpg" alt="Crisp hash browns on a dark plate"><span>Hash browns</span></div>
+                    <div class="ring-plate"><img loading="lazy" src="kitchen-sausages.jpg" alt="Grilled sausages on a white plate"><span>Sausages</span></div>
+                    <div class="ring-plate"><img loading="lazy" src="kitchen-coffee.jpg" alt="A cup of black coffee"><span>Coffee</span></div>
+                    <div class="ring-board" id="ring-board"><img loading="lazy" src="kitchen-board.jpg" alt="The full breakfast board: waffles, pancakes, hash browns, sausages, eggs, beans and syrup"></div>
+                    <div class="ring-caption">
+                        <div class="ring-cap-a"><p>Waffles, pancakes, hash browns, sausages and coffee.</p></div>
+                        <div class="ring-cap-b">
+                            <h3>All of it, on the Grand Breakfast Board</h3>
+                            <p>A sharing board with a free drink for each of you.</p>
+                            <button class="btn-dark" onclick="showPage('menu'); setTimeout(() => jumpToSection('breakfast'), 80);">See it on the menu</button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -634,9 +666,9 @@
             </div>
 
             <div class="circle-layout">
-                <img loading="lazy" src="story-coffee.jpg" alt="Coffee and maple syrup on the table" class="circle circle-1">
+                <img loading="lazy" src="naija-saturday-special.jpg" alt="Akara, plantain, boiled eggs, pap and pepper sauce" class="circle circle-1" style="object-position: 50% 48%;">
                 <img loading="lazy" src="story-paris-board.jpg" alt="A breakfast board in front of the Paris wall at Rereandco" class="circle circle-2">
-                <img loading="lazy" src="naija-saturday-special.jpg" alt="Akara, plantain, eggs and pap" class="circle circle-3">
+                <img loading="lazy" src="grand-breakfast-board.jpg" alt="The Grand Breakfast Board on a wooden table" class="circle circle-3" style="object-position: 45% 50%;">
             </div>
 
             <div class="story-content">
@@ -988,13 +1020,14 @@
 
         // Photos stay with the item they were already attached to.
         const MENU_IMAGES = {
-            'grand-breakfast-board-for-two': 'DCCT4399.JPG',
+            'grand-breakfast-board-for-two': 'grand-breakfast-board.jpg',
             'the-full-english': 'BRBR7868.jpeg',
-            'the-bakery-special': 'NIZE4705.JPG',
             // Added from the photo shoot of 26 and 27 November 2026
-            'naija-saturday-special': 'naija-saturday-special.jpg',
-            'the-family-table-for-four': 'family-table.jpg'
+            'naija-saturday-special': 'naija-saturday-special.jpg'
         };
+
+        // Photos that need a taller frame so nothing is cut off (the full Saturday plate with pap and pepper sauce)
+        const MENU_IMAGE_RATIO = { 'naija-saturday-special': '3 / 4' };
 
         // Sections shown as photo cards (items with a photo) and rows (items without)
         const CARD_SECTIONS = ['breakfast', 'boxes_and_platters', 'christmas'];
@@ -1173,7 +1206,7 @@
         function itemCardHTML(item) {
             return `
             <div class="menu-item-card">
-                <div class="img-container"><img loading="lazy" src="${esc(MENU_IMAGES[item.id])}" alt="${esc(item.name)}"></div>
+                <div class="img-container" ${MENU_IMAGE_RATIO[item.id] ? `style="aspect-ratio: ${MENU_IMAGE_RATIO[item.id]};"` : ''}><img loading="lazy" src="${esc(MENU_IMAGES[item.id])}" alt="${esc(item.name)}"></div>
                 ${item.badge ? `<span class="item-tag">${esc(item.badge)}</span>` : ''}
                 <h3>${esc(item.name)}</h3>
                 <p class="desc">${esc(item.description)}</p>
@@ -1259,7 +1292,7 @@
         const HOME_FEATURED = [
             'grand-breakfast-board-for-two',
             'the-full-english',
-            'the-bakery-special'
+            'naija-saturday-special'
         ];
 
         function renderFeatured() {
@@ -1778,9 +1811,64 @@
         });
 
         /* =========================================================
+           HOME: PLATES IN A RING, THEN THE FULL BOARD
+           Scroll drives it. Reduced motion or no JS keeps the plain layout.
+           ========================================================= */
+        function initRing() {
+            const section = document.getElementById('ring-section');
+            const track = document.getElementById('ring-track');
+            const stage = document.getElementById('ring-stage');
+            const board = document.getElementById('ring-board');
+            if (!section || !track || !stage || !board) return;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            section.classList.add('ring-live');
+
+            const plates = Array.from(stage.querySelectorAll('.ring-plate'));
+            const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+            const ease = t => t * t * (3 - 2 * t);
+            let ticking = false;
+
+            function update() {
+                ticking = false;
+                if (!document.getElementById('page-home').classList.contains('active')) return;
+                const r = track.getBoundingClientRect();
+                const stickTop = 76;
+                const span = track.offsetHeight - stage.offsetHeight;
+                const p = span > 0 ? clamp((stickTop - r.top) / span, 0, 1) : 0;
+                const sw = stage.clientWidth, sh = stage.clientHeight;
+                const d = plates[0].offsetWidth;
+                const R0 = Math.max(40, Math.min(sw, sh - 150) / 2 - d / 2 - 34);
+                const m = ease(clamp((p - 0.1) / 0.5, 0, 1));
+                const R = R0 * (1 - 0.92 * m);
+                const spin = p * 0.9;
+                const fade = 1 - clamp((p - 0.38) / 0.27, 0, 1);
+                plates.forEach((el, i) => {
+                    const a = -Math.PI / 2 + i * 2 * Math.PI / plates.length + spin;
+                    const sc = 1 - 0.45 * m;
+                    el.style.transform = 'translate(' + (R * Math.cos(a)).toFixed(1) + 'px,' + (R * Math.sin(a) - 70).toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')';
+                    el.style.opacity = fade.toFixed(3);
+                    const label = el.querySelector('span');
+                    if (label) label.style.opacity = (1 - clamp(p / 0.12, 0, 1)).toFixed(3);
+                });
+                const b = ease(clamp((p - 0.45) / 0.4, 0, 1));
+                board.style.opacity = b.toFixed(3);
+                board.style.transform = 'translate(-50%, -50%) scale(' + (0.82 + 0.18 * b).toFixed(3) + ')';
+                section.classList.toggle('ring-done', p > 0.8);
+            }
+
+            function onScroll() {
+                if (!ticking) { ticking = true; requestAnimationFrame(update); }
+            }
+            window.addEventListener('scroll', onScroll, { passive: true });
+            window.addEventListener('resize', onScroll);
+            update();
+        }
+
+        /* =========================================================
            INIT
            ========================================================= */
         applySeasonal();
+        initRing();
         renderFeatured();
         renderMenu();
         renderBuilderModes();
