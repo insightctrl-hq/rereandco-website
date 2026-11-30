@@ -337,6 +337,14 @@
         .pay-success h3 { font-size: 1.6rem; font-style: italic; margin-bottom: 14px; }
         .pay-success p { font-size: 13.5px; color: rgba(243,233,223,0.7); line-height: 1.8; max-width: 380px; margin: 0 auto; }
 
+        /* --- HOME: FROM THE KITCHEN GALLERY --- */
+        .kitchen-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        .kitchen-tile { position: relative; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; background: var(--cream-soft); }
+        .kitchen-tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
+        .kitchen-tile:hover img { transform: scale(1.04); }
+        .kitchen-tile span { position: absolute; left: 12px; bottom: 12px; padding: 6px 14px; border-radius: 50px; background: rgba(27,43,36,0.78); color: var(--cream); font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; }
+        @media (max-width: 900px) { .kitchen-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
+
         /* --- FLOATING WHATSAPP BUTTON --- */
         .wa-float { position: fixed; right: 20px; bottom: 20px; z-index: 90; display: inline-flex; align-items: center; gap: 10px; background: var(--green-deep); color: var(--cream); text-decoration: none; padding: 13px 20px; border-radius: 50px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; box-shadow: 0 12px 30px rgba(0,0,0,0.28); border: 1px solid var(--gold); transition: transform 0.25s ease, background 0.25s ease; }
         .wa-float:hover { transform: translateY(-3px); background: var(--green); }
@@ -476,6 +484,22 @@
             <div class="product-grid reveal" id="featured-grid"></div>
             <div style="text-align: center; margin-top: 60px;">
                 <button onclick="showPage('menu')" style="cursor: pointer; background:none; border:none; font-family:inherit; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid var(--dark); padding-bottom: 4px; color: var(--dark);">See Full Menu ↗</button>
+            </div>
+        </section>
+
+        <!-- From the Kitchen gallery -->
+        <section class="container" style="padding-top: 70px;">
+            <span class="section-label">From The Kitchen</span>
+            <div class="grid-header" style="margin-bottom: 36px;">
+                <h2>Every Part Of The Plate</h2>
+            </div>
+            <div class="kitchen-grid reveal">
+                <div class="kitchen-tile"><img loading="lazy" src="kitchen-waffles.jpg" alt="Golden waffles on a dark plate"><span>Waffles</span></div>
+                <div class="kitchen-tile"><img loading="lazy" src="kitchen-pancakes.jpg" alt="Two fluffy pancakes on a dark plate"><span>Pancakes</span></div>
+                <div class="kitchen-tile"><img loading="lazy" src="kitchen-hash-browns.jpg" alt="Crisp hash browns on a dark plate"><span>Hash browns</span></div>
+                <div class="kitchen-tile"><img loading="lazy" src="kitchen-sausages.jpg" alt="Grilled sausages on a white plate"><span>Sausages</span></div>
+                <div class="kitchen-tile"><img loading="lazy" src="kitchen-coffee.jpg" alt="A cup of black coffee"><span>Coffee</span></div>
+                <div class="kitchen-tile"><img loading="lazy" src="kitchen-board.jpg" alt="A full breakfast board on a wooden table"><span>The whole board</span></div>
             </div>
         </section>
 
